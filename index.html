@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ravnon — sikkerhetsarbeid for små norske bedrifter</title>
+<meta name="description" content="Ravnon måler hvordan bedriften din faktisk står, forklarer funnene på norsk og retter dem til fast pris. Første tjeneste er e-postsikkerhet. Sjekken er gratis.">
+<meta name="claude:search" content="Norsk nettsted for Ravnon, et enmannsforetak i Oslo som leverer sikkerhetsarbeid for små bedrifter. Første tjeneste er e-postsikkerhet: gratis sjekk av om domenet kan misbrukes til forfalsket e-post, og opprydding i SPF, DKIM og DMARC til fast pris. Varmt papirhvitt design med serif-overskrifter og kobberaksent, redaksjonell stil.">
+<style>
+:root{
+  --blekk:#14110F; --dempet:#564E47; --svak:#8A7E73;
+  --kant:#E6DED2; --kant-s:#D6CBBA; --flate:#F6F1E8; --papir:#FDFBF7;
+  --kobber:#A24B12; --kobber-m:#FBF0E4; --kobber-d:#7E390B;
+  --roed:#9B2C17; --gronn:#3F6B33;
+  --bredde:1080px;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --serif:ui-serif,Georgia,"Iowan Old Style","Times New Roman",serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--papir);color:var(--blekk);
+  font:17.5px/1.66 var(--serif);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.inn{max-width:var(--bredde);margin:0 auto;padding:0 28px}
+h1,h2,h3{font-family:var(--serif);letter-spacing:-.014em;line-height:1.16;font-weight:700}
+a{color:var(--kobber)}
+section{padding:82px 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ---------- topp ---------- */
+.topp{padding:18px 0;border-bottom:1px solid var(--kant);background:var(--papir);
+  position:sticky;top:0;z-index:20}
+.topp .inn{display:flex;justify-content:space-between;align-items:center;gap:18px}
+.logo{font-family:var(--sans);font-weight:680;font-size:19.5px;letter-spacing:-.015em;
+  text-decoration:none;color:var(--blekk)}
+.logo span{color:var(--kobber)}
+.topp nav{font-family:var(--sans);font-size:14.5px}
+.topp nav a{color:var(--dempet);text-decoration:none;margin-left:24px}
+.topp nav a:hover{color:var(--blekk)}
+.topp .nav-knapp{background:var(--blekk);color:var(--papir);padding:9px 16px;border-radius:3px;font-weight:560}
+.topp .nav-knapp:hover{background:var(--kobber);color:#fff}
+@media(max-width:760px){.topp nav a:not(.nav-knapp){display:none}.topp nav a{margin-left:0}}
+
+/* ---------- felles ---------- */
+.merk{font-family:var(--sans);font-size:11.5px;font-weight:680;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--kobber);margin-bottom:15px}
+.knapp{display:inline-block;background:var(--kobber);color:#fff;text-decoration:none;
+  font-family:var(--sans);padding:14px 26px;border-radius:3px;font-weight:580;font-size:15.5px}
+.knapp:hover{background:var(--kobber-d)}
+.knapp.sek{background:transparent;color:var(--blekk);border:1px solid var(--kant-s)}
+.knapp.sek:hover{background:var(--flate);border-color:var(--blekk)}
+.knapper{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+
+/* ---------- helt ---------- */
+.helt{padding:84px 0 76px}
+.helt .rad{display:grid;gap:52px;align-items:center}
+@media(min-width:900px){.helt .rad{grid-template-columns:1.08fr .92fr;gap:64px}}
+.helt h1{font-size:clamp(35px,4.9vw,53px);max-width:16ch}
+.helt .ingress{font-size:19.5px;color:var(--dempet);max-width:50ch;margin-top:24px}
+.helt .under{font-family:var(--sans);font-size:13.5px;color:var(--svak);margin-top:20px}
+
+/* eksempelkort */
+.prove{background:#fff;border:1px solid var(--kant);border-radius:6px;overflow:hidden;
+  box-shadow:0 1px 2px rgba(20,17,15,.04),0 12px 28px -14px rgba(20,17,15,.16)}
+.prove .pt{display:flex;justify-content:space-between;align-items:center;gap:14px;
+  padding:15px 20px;border-bottom:1px solid var(--kant);background:var(--flate)}
+.prove .pt .nav{font-family:var(--sans);font-size:14.5px;font-weight:620}
+.prove .pt .ex{font-family:var(--sans);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--svak)}
+.kar{display:flex;align-items:center;gap:16px;padding:22px 20px;border-bottom:1px solid var(--kant)}
+.kar .bok{width:54px;height:54px;flex:none;border-radius:5px;background:var(--roed);color:#fff;
+  font-family:var(--sans);font-weight:720;font-size:28px;display:flex;align-items:center;justify-content:center}
+.kar .tx{font-family:var(--sans);font-size:14px;color:var(--dempet);line-height:1.5}
+.kar .tx b{display:block;color:var(--blekk);font-size:15.5px;margin-bottom:3px}
+.funn{list-style:none;font-family:var(--sans);font-size:14px}
+.funn li{display:flex;gap:11px;padding:12px 20px;border-bottom:1px solid var(--kant);align-items:flex-start}
+.funn li:last-child{border-bottom:0}
+.pil{width:16px;height:16px;flex:none;margin-top:3px}
+.funn .t{color:var(--blekk)}
+.funn .d{color:var(--svak);font-size:13px;display:block;margin-top:2px}
+
+/* ---------- tall ---------- */
+.tall{background:var(--flate);border-top:1px solid var(--kant);border-bottom:1px solid var(--kant)}
+.tall .rutenett{display:grid;gap:34px;margin-top:34px}
+@media(min-width:720px){.tall .rutenett{grid-template-columns:repeat(3,1fr);gap:44px}}
+.tall .n{font-size:clamp(42px,6vw,58px);font-weight:700;line-height:1;color:var(--kobber);
+  letter-spacing:-.03em}
+.tall .e{font-family:var(--sans);font-size:14.5px;color:var(--dempet);margin-top:12px;max-width:30ch}
+.tall .kilde{font-family:var(--sans);font-size:13px;color:var(--svak);margin-top:34px;
+  padding-top:22px;border-top:1px solid var(--kant-s)}
+
+/* ---------- tjenester ---------- */
+.tjenester .rutenett{display:grid;gap:20px;margin-top:34px}
+@media(min-width:820px){.tjenester .rutenett{grid-template-columns:1.25fr .75fr}}
+.kort{display:block;text-decoration:none;color:inherit;background:#fff;
+  border:1px solid var(--kant);border-radius:6px;padding:32px}
+a.kort:hover{border-color:var(--kobber);box-shadow:0 10px 26px -16px rgba(20,17,15,.26)}
+.kort .status{font-family:var(--sans);font-size:11.5px;font-weight:680;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--gronn);display:flex;align-items:center;gap:7px;margin-bottom:16px}
+.kort .prikk{width:7px;height:7px;border-radius:50%;background:var(--gronn)}
+.kort h3{font-size:24px;max-width:22ch}
+.kort p{color:var(--dempet);margin-top:13px;font-size:16.5px}
+.kort .liste{list-style:none;font-family:var(--sans);font-size:14.5px;color:var(--dempet);margin-top:20px}
+.kort .liste li{padding:7px 0 7px 22px;position:relative}
+.kort .liste li::before{content:"";position:absolute;left:0;top:14px;width:11px;height:1.5px;
+  background:var(--kobber)}
+.kort .gaa{font-family:var(--sans);color:var(--kobber);font-weight:580;margin-top:24px;
+  display:inline-block;font-size:15px}
+.kort.kommer{background:transparent;border-style:dashed;border-color:var(--kant-s)}
+.kort.kommer .status{color:var(--svak)}
+.kort.kommer .prikk{background:var(--svak)}
+.kort.kommer h3{color:var(--dempet);font-size:21px}
+
+/* ---------- metode ---------- */
+.metode{background:var(--blekk);color:var(--papir);padding:92px 0}
+.metode .merk{color:#C98A52}
+.metode h2{color:#fff;max-width:18ch}
+.metode .punkter{display:grid;gap:2px;margin-top:40px;background:#2A2522;border:1px solid #2A2522}
+@media(min-width:760px){.metode .punkter{grid-template-columns:1fr 1fr}}
+.metode .p{background:var(--blekk);padding:30px}
+.metode .num{font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.1em;
+  color:#C98A52;margin-bottom:12px}
+.metode h3{font-size:19px;color:#fff}
+.metode p{color:#B8ADA3;margin-top:10px;font-size:16px}
+
+/* ---------- hvem ---------- */
+.hvem .rad{display:grid;gap:44px}
+@media(min-width:860px){.hvem .rad{grid-template-columns:.9fr 1.1fr;gap:60px}}
+.hvem p{color:var(--dempet);margin-top:16px;max-width:56ch}
+.hvem p strong{color:var(--blekk);font-weight:700}
+.aapen{background:var(--kobber-m);border-left:3px solid var(--kobber);padding:26px 28px;border-radius:0 5px 5px 0}
+.aapen h3{font-size:18px}
+.aapen p{margin-top:11px;font-size:16px}
+
+/* ---------- slutt ---------- */
+.slutt{background:var(--flate);border-top:1px solid var(--kant);text-align:center}
+.slutt h2{font-size:clamp(28px,3.6vw,38px);max-width:20ch;margin:0 auto}
+.slutt p{margin:18px auto 0;color:var(--dempet);max-width:50ch}
+.slutt .knapper{justify-content:center}
+.slutt .kontakt{font-family:var(--sans);margin-top:26px;font-size:14.5px;color:var(--svak)}
+.bunn{padding:30px 0;font-family:var(--sans);font-size:13.5px;color:var(--svak);
+  border-top:1px solid var(--kant)}
+.bunn .inn{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+</style>
+</head>
+<body>
+
+<header class="topp"><div class="inn">
+  <a class="logo" href="./">Ravn<span>on</span></a>
+  <nav>
+    <a href="#tjenester">Tjenester</a>
+    <a href="#metode">Slik jobber jeg</a>
+    <a href="#hvem">Hvem står bak</a>
+    <a class="nav-knapp" href="mailto:hossam@ravnon.no?subject=Gratis%20sjekk%20av%20domenet%20v%C3%A5rt">Gratis sjekk</a>
+  </nav>
+</div></header>
+
+<section class="helt"><div class="inn"><div class="rad">
+  <div>
+    <h1>Jeg sier ingenting om bedriften din som jeg ikke kan vise deg.</h1>
+    <p class="ingress">Ravnon måler hvordan dere faktisk står, forklarer funnene på vanlig
+    norsk og retter dem til fast pris. Ingen gjetting, ingen skremsel, og ingen regning
+    før du har sett hva jeg fant.</p>
+    <div class="knapper">
+      <a class="knapp" href="mailto:hossam@ravnon.no?subject=Gratis%20sjekk%20av%20domenet%20v%C3%A5rt">Be om gratis sjekk</a>
+      <a class="knapp sek" href="epostsikkerhet.html">Se hva jeg sjekker</a>
+    </div>
+    <p class="under">Svar innen én virkedag · Ingen binding · Jeg ringer ikke for å selge</p>
+  </div>
+
+  <div class="prove">
+    <div class="pt"><span class="nav">eksempelbedrift.no</span><span class="ex">Eksempel</span></div>
+    <div class="kar">
+      <div class="bok">F</div>
+      <div class="tx"><b>Hvem som helst kan sende e-post i deres navn</b>
+      Mottakerens server har ingen beskjed om å stoppe det.</div>
+    </div>
+    <ul class="funn">
+      <li><svg class="pil" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="#9B2C17" stroke-width="1.5"/><path d="M8 4.5v4M8 11h.01" stroke="#9B2C17" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <span><span class="t">Ingen DMARC-record</span><span class="d">Ingenting forteller mottakeren hva den skal gjøre med forfalsket post.</span></span></li>
+      <li><svg class="pil" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="#9B2C17" stroke-width="1.5"/><path d="M8 4.5v4M8 11h.01" stroke="#9B2C17" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <span><span class="t">SPF slutter på ~all</span><span class="d">Uautoriserte avsendere markeres, men slipper gjennom.</span></span></li>
+      <li><svg class="pil" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="#3F6B33" stroke-width="1.5"/><path d="M5 8.2l2.1 2.1L11 6.4" stroke="#3F6B33" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span><span class="t">DKIM er på plass</span><span class="d">Utgående e-post signeres som den skal.</span></span></li>
+    </ul>
+  </div>
+</div></div></section>
+
+<section class="tall"><div class="inn">
+  <div class="merk">Tallene</div>
+  <h2>Jeg målte det selv, på ekte bedrifter</h2>
+  <div class="rutenett">
+    <div><div class="n">168</div><div class="e">Oslo-bedrifter skannet i desember 2026 — regnskap, advokat, eiendom og tannleger.</div></div>
+    <div><div class="n">64&thinsp;%</div><div class="e">av dem kan misbrukes til forfalsket e-post i dag. 60 mangler DMARC helt, 48 har den i målemodus.</div></div>
+    <div><div class="n">0 kr</div><div class="e">for å få vite hvor deres eget domene står. Rapporten er to sider og koster ingenting.</div></div>
+  </div>
+  <p class="kilde">Verst står eiendomsforvaltning, der 26 av 34 er ubeskyttet. Alt er lest fra
+  offentlig DNS, slik hvem som helst på internett kan gjøre.</p>
+</div></section>
+
+<section id="tjenester" class="tjenester"><div class="inn">
+  <div class="merk">Tjenester</div>
+  <h2>Hva jeg kan hjelpe med</h2>
+  <div class="rutenett">
+    <a class="kort" href="epostsikkerhet.html">
+      <div class="status"><span class="prikk"></span>I drift nå</div>
+      <h3>Kan noen sende e-post i bedriftens navn?</h3>
+      <p>Jeg sjekker om domenet deres kan misbrukes til forfalsket e-post, og rydder opp
+      i SPF, DKIM og DMARC over fire uker — uten at deres egen post slutter å komme frem.</p>
+      <ul class="liste">
+        <li>Gratis sjekk med rapport på to sider</li>
+        <li>Full opprydding til 6 900 kr fastpris</li>
+        <li>Månedlig overvåking fra 390 kr, ingen binding</li>
+      </ul>
+      <span class="gaa">Om e-postsikkerhet &rarr;</span>
+    </a>
+    <div class="kort kommer">
+      <div class="status"><span class="prikk"></span>Kommer</div>
+      <h3>Flere tjenester</h3>
+      <p>Ravnon er i starten. E-postsikkerhet er første tjeneste, og den er i drift nå.
+      Jeg legger til nye når de er gode nok til å stå for seg selv — ikke før.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="metode" class="metode"><div class="inn">
+  <div class="merk">Slik jobber jeg</div>
+  <h2>Fire regler jeg holder meg til</h2>
+  <div class="punkter">
+    <div class="p"><div class="num">01</div><h3>Alt spores til primærkilden</h3>
+      <p>Tall og påstander hentes fra den som eier dem — lovteksten, myndighetens egen side,
+      domenets egen DNS. Blogger og sammenligningssider er spor å sjekke, ikke kilder.</p></div>
+    <div class="p"><div class="num">02</div><h3>Jeg rører ikke systemene deres</h3>
+      <p>Sjekken leser bare det som allerede ligger åpent. Ingen innlogging, ingen testing
+      av sårbarheter, ingenting som kan gå i stykker.</p></div>
+    <div class="p"><div class="num">03</div><h3>Fast pris, skrevet ned først</h3>
+      <p>Du vet hva det koster og hva du får før jeg begynner. Finner jeg ingenting galt,
+      sier jeg det — og da har dere det svart på hvitt.</p></div>
+    <div class="p"><div class="num">04</div><h3>Du snakker med den som gjør jobben</h3>
+      <p>Ravnon er mitt eget. Ingen selger, ingen som overtar etter første møte, og ingen
+      oppgave jeg sender videre uten å si fra.</p></div>
+  </div>
+</div></section>
+
+<section id="hvem" class="hvem"><div class="inn">
+  <div class="merk">Hvem står bak</div>
+  <div class="rad">
+    <div>
+      <h2>Én person, og det er med vilje.</h2>
+      <p>Jeg heter <strong>Hossam Alzohbi</strong> og går tredje året på bachelor i
+      cybersikkerhet ved Høyskolen Kristiania i Oslo.</p>
+      <p>Det betyr at jeg ikke har tjue referansekunder å vise til ennå. Derfor er
+      sjekken gratis: du får se hva jeg faktisk finner på deres domene før du bestemmer
+      deg for om jeg er verdt å betale.</p>
+    </div>
+    <div class="aapen">
+      <h3>Slik gjøres sjekken</h3>
+      <p>Alt leses fra offentlig DNS og fra forsiden av nettstedet, slik hvem som helst på
+      internett kan gjøre. Jeg logger meg ikke inn noe sted, sender ingen e-post til eller
+      fra domenet, og tester ikke for sårbarheter. Ingen av systemene deres berøres.</p>
+      <p>Skanneren er åpen kildekode, så du kan lese nøyaktig hva den gjør.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="slutt"><div class="inn">
+  <h2>Send meg domenet deres</h2>
+  <p>Så får du rapporten innen én virkedag. Gratis, uforpliktende, og uten at jeg ringer
+  for å selge deg noe etterpå.</p>
+  <div class="knapper">
+    <a class="knapp" href="mailto:hossam@ravnon.no?subject=Gratis%20sjekk%20av%20domenet%20v%C3%A5rt">Be om gratis sjekk</a>
+  </div>
+  <p class="kontakt">hossam@ravnon.no · 925 02 016 · Oslo</p>
+</div></section>
+
+<footer class="bunn"><div class="inn">
+  <div>Ravnon · Hossam Alzohbi · Oslo</div>
+  <div>Ikke et registrert foretak — oppdrag faktureres som privatperson</div>
+</div></footer>
+
+</body></html>
