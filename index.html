@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ravnon — sikkerhetsarbeid for små norske bedrifter</title>
-<meta name="description" content="Ravnon måler hvordan bedriften din faktisk står, forklarer funnene på norsk og retter dem til fast pris. Første tjeneste er e-postsikkerhet. Sjekken er gratis.">
-<meta name="claude:search" content="Norsk nettsted for Ravnon, et enmannsforetak i Oslo som leverer sikkerhetsarbeid for små bedrifter. Første tjeneste er e-postsikkerhet: gratis sjekk av om domenet kan misbrukes til forfalsket e-post, og opprydding i SPF, DKIM og DMARC til fast pris. Varmt papirhvitt design med serif-overskrifter og kobberaksent, redaksjonell stil.">
+<title>Ravnon — sikkerhet og nettsider for små norske bedrifter</title>
+<meta name="description" content="Ravnon måler hvordan bedriften din faktisk står, forklarer funnene på norsk og retter dem til fast pris. To tjenester: e-postsikkerhet og nettsider for lokale bedrifter. Sjekken er alltid gratis.">
+<meta name="claude:search" content="Norsk nettsted for Ravnon, et enmannsforetak i Oslo som leverer sikkerhetsarbeid og nettsider for små bedrifter. To tjenester: e-postsikkerhet — gratis sjekk av om domenet kan misbrukes til forfalsket e-post, og opprydding i SPF, DKIM og DMARC til fast pris — og nettsider for lokale bedrifter, der kunden selv eier domene og hosting. Begge begynner med en gratis måling. Varmt papirhvitt design med serif-overskrifter og kobberaksent, redaksjonell stil.">
 <style>
 :root{
   --blekk:#14110F; --dempet:#564E47; --svak:#8A7E73;
@@ -90,7 +90,8 @@ section{padding:82px 0}
 
 /* ---------- tjenester ---------- */
 .tjenester .rutenett{display:grid;gap:20px;margin-top:34px}
-@media(min-width:820px){.tjenester .rutenett{grid-template-columns:1.25fr .75fr}}
+@media(min-width:820px){.tjenester .rutenett{grid-template-columns:1fr 1fr}
+  .tjenester .rutenett .kort.kommer{grid-column:1/-1}}
 .kort{display:block;text-decoration:none;color:inherit;background:#fff;
   border:1px solid var(--kant);border-radius:6px;padding:32px}
 a.kort:hover{border-color:var(--kobber);box-shadow:0 10px 26px -16px rgba(20,17,15,.26)}
@@ -216,11 +217,24 @@ a.kort:hover{border-color:var(--kobber);box-shadow:0 10px 26px -16px rgba(20,17,
       </ul>
       <span class="gaa">Om e-postsikkerhet &rarr;</span>
     </a>
+    <a class="kort" href="nettsider.html">
+      <div class="status"><span class="prikk"></span>I drift nå</div>
+      <h3>Hva ser kunden når de slår opp dere på mobilen?</h3>
+      <p>Jeg målte forsiden til 2 081 Oslo-bedrifter. For 377 av de minste fant jeg
+      konkrete feil — nummeret er ikke klikkbart, domenet er parkert, eller siden virker
+      ikke på telefon. Jeg sjekker deres gratis og bygger ny side hvis dere vil.</p>
+      <ul class="liste">
+        <li>Gratis sjekk av siden dere har i dag</li>
+        <li>Ny nettside fra 6 900 kr fastpris</li>
+        <li>Dere eier domenet og hostingen, ikke jeg</li>
+      </ul>
+      <span class="gaa">Om nettsider &rarr;</span>
+    </a>
     <div class="kort kommer">
       <div class="status"><span class="prikk"></span>Kommer</div>
       <h3>Flere tjenester</h3>
-      <p>Ravnon er i starten. E-postsikkerhet er første tjeneste, og den er i drift nå.
-      Jeg legger til nye når de er gode nok til å stå for seg selv — ikke før.</p>
+      <p>Ravnon er i starten. De to over er i drift nå. Jeg legger til nye når de er gode
+      nok til å stå for seg selv — ikke før.</p>
     </div>
   </div>
 </div></section>
