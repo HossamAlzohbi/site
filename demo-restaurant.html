@@ -1,0 +1,137 @@
+<!DOCTYPE html><html lang="no"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nordvest Spiseri — Grünerløkka</title>
+<meta name="description" content="Nordvest Spiseri på Grünerløkka. Nordisk kjøkken, råvarer fra Østlandet, åpent tirsdag til søndag. Bord bestilles på telefon.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--natt:#14100C;--dyp:#1E1813;--krem:#F5EDE1;--sand:#C9B291;--gull:#C8873F;--damp:#A3978A}
+html{scroll-behavior:smooth}
+body{background:var(--natt);color:var(--krem);font:17px/1.6 "Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.inn{max-width:1060px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.1;letter-spacing:-.01em}
+a{color:inherit}
+.topp{position:sticky;top:0;z-index:9;background:rgba(20,16,12,.92);backdrop-filter:blur(8px);border-bottom:1px solid #2E261D}
+.topp .inn{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-family:Georgia,serif;font-size:21px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none}
+.topp nav a{margin-left:26px;text-decoration:none;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--damp)}
+.topp nav a:hover{color:var(--krem)}
+.ring{border:1px solid var(--gull);color:var(--gull)!important;padding:9px 16px;border-radius:2px}
+@media(max-width:720px){.topp nav a:not(.ring){display:none}}
+.helt{padding:120px 0 108px;background:
+  radial-gradient(900px 420px at 72% 18%,rgba(200,135,63,.20),transparent 62%),
+  linear-gradient(180deg,#1A1510,#14100C)}
+.helt .merke{font-size:12.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--gull)}
+.helt h1{font-size:clamp(42px,7vw,76px);margin-top:20px;max-width:13ch}
+.helt p{margin-top:24px;max-width:46ch;color:var(--sand);font-size:19px}
+.knapper{display:flex;gap:14px;flex-wrap:wrap;margin-top:38px}
+.kn{display:inline-block;padding:15px 30px;text-decoration:none;font-size:15px;letter-spacing:.06em;
+  text-transform:uppercase;background:var(--gull);color:#17120C;border-radius:2px;font-weight:600}
+.kn.alt{background:transparent;color:var(--krem);border:1px solid #4A3D2E}
+section{padding:92px 0;border-top:1px solid #2A2219}
+.merk{font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--gull);margin-bottom:18px}
+h2{font-size:clamp(28px,4vw,40px);max-width:17ch}
+.ingress{margin-top:20px;max-width:56ch;color:var(--sand)}
+.meny{display:grid;gap:40px;margin-top:48px}
+@media(min-width:800px){.meny{grid-template-columns:1fr 1fr;gap:40px 64px}}
+.rett{display:flex;justify-content:space-between;gap:18px;padding:16px 0;border-bottom:1px solid #2A2219}
+.rett h3{font-size:19px}
+.rett .om{color:var(--damp);font-size:14.5px;margin-top:5px;max-width:34ch}
+.rett .pris{font-family:Georgia,serif;color:var(--gull);white-space:nowrap;font-size:18px}
+.rute{display:grid;gap:22px;margin-top:44px}
+@media(min-width:780px){.rute{grid-template-columns:repeat(3,1fr)}}
+.kort{border:1px solid #2E261D;padding:30px 26px;background:#1A1510}
+.kort h3{font-size:20px;color:var(--gull)}
+.kort p{margin-top:12px;color:var(--sand);font-size:15.5px}
+.tider{margin-top:40px;max-width:430px}
+.tid{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid #2A2219;font-size:16px}
+.tid span:last-child{color:var(--sand)}
+.tid.stengt span:last-child{color:#7E7266}
+.bunnkontakt{display:grid;gap:34px;margin-top:40px}
+@media(min-width:760px){.bunnkontakt{grid-template-columns:1fr 1fr}}
+.stor-tlf{font-family:Georgia,serif;font-size:34px;color:var(--gull);text-decoration:none;display:inline-block;margin-top:10px}
+.kart{height:230px;border:1px solid #2E261D;background:
+  repeating-linear-gradient(90deg,#1C1711 0 38px,#211B14 38px 40px),
+  repeating-linear-gradient(0deg,transparent 0 38px,#211B14 38px 40px);
+  display:flex;align-items:center;justify-content:center;color:var(--damp);font-size:14px;position:relative}
+.kart::after{content:"";position:absolute;width:14px;height:14px;border-radius:50%;background:var(--gull);
+  box-shadow:0 0 0 7px rgba(200,135,63,.22)}
+.bunn{padding:40px 0;border-top:1px solid #2A2219;color:#7E7266;font-size:14px;
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.demo{position:fixed;left:0;right:0;bottom:0;background:#C8873F;color:#17120C;text-align:center;
+  padding:9px 14px;font-size:13px;font-weight:700;letter-spacing:.04em;z-index:20;font-family:Helvetica,Arial,sans-serif}
+body{padding-bottom:40px}
+</style></head><body>
+
+<header class="topp"><div class="inn">
+  <a class="logo" href="#">Nordvest</a>
+  <nav>
+    <a href="#menyen">Menyen</a><a href="#om">Om oss</a><a href="#apent">Åpningstider</a>
+    <a class="ring" href="tel:+4722000000">22 00 00 00</a>
+  </nav>
+</div></header>
+
+<div class="helt"><div class="inn">
+  <div class="merke">Grünerløkka · Oslo</div>
+  <h1>Nordisk mat, uten seremonien.</h1>
+  <p>Vi lager det som er i sesong, fra gårder vi kjenner på Østlandet. Liten meny, åpent kjøkken, ingen dresskode.</p>
+  <div class="knapper">
+    <a class="kn" href="tel:+4722000000">Ring og bestill bord</a>
+    <a class="kn alt" href="#menyen">Se menyen</a>
+  </div>
+</div></div>
+
+<section id="menyen"><div class="inn">
+  <div class="merk">Menyen</div>
+  <h2>Den endres når råvarene gjør det</h2>
+  <p class="ingress">Dette er menyen denne uka. Har du allergier, si fra når du bestiller bord, så ordner kjøkkenet det.</p>
+  <div class="meny">
+    <div>
+      <div class="rett"><div><h3>Bakt rotselleri</h3><div class="om">Brunet smør, hasselnøtt, persille</div></div><div class="pris">185</div></div>
+      <div class="rett"><div><h3>Røkt ørret</h3><div class="om">Syltet agurk, rømme, dill</div></div><div class="pris">210</div></div>
+      <div class="rett"><div><h3>Kamskjell</h3><div class="om">Eplemost, kålrot, brennesle</div></div><div class="pris">245</div></div>
+    </div>
+    <div>
+      <div class="rett"><div><h3>Lammeskank</h3><div class="om">Byggotto, purre, timian</div></div><div class="pris">365</div></div>
+      <div class="rett"><div><h3>Torsk fra Lofoten</h3><div class="om">Brunet smør, poteter, kapers</div></div><div class="pris">340</div></div>
+      <div class="rett"><div><h3>Tilslørte bondepiker</h3><div class="om">Eplekompott, krokan, krem</div></div><div class="pris">145</div></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="om"><div class="inn">
+  <div class="merk">Om oss</div>
+  <h2>Tre kokker og tjueåtte stoler</h2>
+  <div class="rute">
+    <div class="kort"><h3>Kort meny</h3><p>Seks retter om gangen. Vi lager heller få ting skikkelig enn mange ting halvveis.</p></div>
+    <div class="kort"><h3>Kjente leverandører</h3><p>Grønnsaker fra Hvam, fisk fra Lofoten, lam fra Valdres. Vi vet hvem som har dyrket det.</p></div>
+    <div class="kort"><h3>Åpent kjøkken</h3><p>Sitter du ved disken, ser du hele veien inn. Spør gjerne — kokkene liker det.</p></div>
+  </div>
+</div></section>
+
+<section id="apent"><div class="inn">
+  <div class="merk">Åpningstider</div>
+  <h2>Når vi er her</h2>
+  <div class="tider">
+    <div class="tid stengt"><span>Mandag</span><span>Stengt</span></div>
+    <div class="tid"><span>Tirsdag – torsdag</span><span>16:00 – 22:00</span></div>
+    <div class="tid"><span>Fredag – lørdag</span><span>15:00 – 23:30</span></div>
+    <div class="tid"><span>Søndag</span><span>14:00 – 21:00</span></div>
+  </div>
+  <div class="bunnkontakt">
+    <div>
+      <div class="merk" style="margin-top:8px">Bord</div>
+      <p style="color:var(--sand)">Vi tar bordbestilling på telefon fra klokka 12 hver dag vi har åpent. Grupper over seks, ring gjerne noen dager før.</p>
+      <a class="stor-tlf" href="tel:+4722000000">22 00 00 00</a>
+      <p style="margin-top:14px"><a href="mailto:post@nordvestspiseri.no" style="color:var(--sand)">post@nordvestspiseri.no</a></p>
+      <p style="color:var(--damp);margin-top:14px;font-size:15px">Thorvald Meyers gate 00<br>0555 Oslo</p>
+    </div>
+    <div class="kart">Thorvald Meyers gate</div>
+  </div>
+</div></section>
+
+<footer class="bunn"><div class="inn" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;width:100%">
+  <div>Nordvest Spiseri · Oslo</div><div>22 00 00 00 · post@nordvestspiseri.no</div>
+</div></footer>
+
+<div class="demo">Demoside laget av Ravnon · Nordvest Spiseri er en oppdiktet bedrift</div>
+</body></html>

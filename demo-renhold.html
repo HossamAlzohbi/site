@@ -1,0 +1,169 @@
+<!DOCTYPE html><html lang="no"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Klarvik Renhold AS — kontorrenhold i Oslo</title>
+<meta name="description" content="Klarvik Renhold AS. Fast kontorrenhold, trappevask og flyttevask i Oslo. Samme team hver gang, pris per måned, oppsigelse én måned.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--mork:#102A26;--skog:#1C4A40;--mint:#E7F2EE;--grå:#55665F;--lys:#8A9A93;--kant:#DCE6E1;--hvit:#fff;--klar:#2E9E7E}
+html{scroll-behavior:smooth}
+body{background:var(--hvit);color:var(--mork);font:17px/1.63 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.inn{max-width:1070px;margin:0 auto;padding:0 24px}
+h1,h2,h3{line-height:1.15;letter-spacing:-.022em;font-weight:720}
+a{color:var(--klar)}
+.topp{position:sticky;top:0;z-index:9;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--kant)}
+.topp .inn{display:flex;align-items:center;justify-content:space-between;height:74px}
+.logo{text-decoration:none;color:var(--mork);font-size:20px;font-weight:800;letter-spacing:-.025em;display:flex;align-items:center;gap:10px}
+.drape{width:27px;height:27px;border-radius:50% 50% 50% 4px;background:linear-gradient(145deg,var(--klar),var(--skog));transform:rotate(-45deg)}
+.topp nav a{margin-left:24px;text-decoration:none;color:var(--grå);font-size:15.5px;font-weight:500}
+.topp nav a:hover{color:var(--mork)}
+.kn{display:inline-block;background:var(--klar);color:#fff!important;text-decoration:none;
+  padding:13px 25px;border-radius:9px;font-size:15.5px;font-weight:650}
+.kn:hover{background:#26866A}
+.kn.alt{background:#fff;color:var(--mork)!important;border:1px solid var(--kant)}
+.kn.hvit{background:#fff;color:var(--mork)!important}
+@media(max-width:800px){.topp nav a:not(.kn){display:none}}
+.helt{background:linear-gradient(170deg,var(--mint) 0%,#fff 78%);padding:94px 0 86px}
+.helt .rad{display:grid;gap:46px;align-items:center}
+@media(min-width:900px){.helt .rad{grid-template-columns:1.1fr .9fr}}
+.helt h1{font-size:clamp(36px,5.3vw,56px);max-width:16ch}
+.helt p{margin-top:21px;color:var(--grå);font-size:19.5px;max-width:48ch}
+.knapper{display:flex;gap:13px;flex-wrap:wrap;margin-top:32px}
+.under{margin-top:17px;color:var(--lys);font-size:14.5px}
+.panel{background:#fff;border:1px solid var(--kant);border-radius:16px;padding:30px 28px;
+  box-shadow:0 14px 40px -24px rgba(16,42,38,.35)}
+.panel h3{font-size:17px;letter-spacing:.03em;text-transform:uppercase;color:var(--lys);font-weight:700;font-size:12.5px}
+.panel .linje{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--kant);font-size:16px}
+.panel .linje:last-of-type{border-bottom:0}
+.panel .linje b{font-weight:700}
+.panel .fot{margin-top:16px;padding-top:16px;border-top:1px solid var(--kant);color:var(--lys);font-size:13.5px}
+@media(max-width:899px){.panel{margin-top:10px}}
+section{padding:84px 0}
+section.flate{background:var(--mint)}
+.merk{font-size:12px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--klar);margin-bottom:14px}
+h2{font-size:clamp(27px,3.7vw,38px);max-width:19ch}
+.ingress{margin-top:18px;max-width:58ch;color:var(--grå)}
+.rute{display:grid;gap:18px;margin-top:40px}
+@media(min-width:780px){.rute{grid-template-columns:repeat(3,1fr)}}
+.kort{background:#fff;border:1px solid var(--kant);border-radius:13px;padding:28px 26px}
+.kort h3{font-size:19px}
+.kort ul{list-style:none;margin-top:14px}
+.kort li{position:relative;padding:6px 0 6px 24px;color:var(--grå);font-size:15.5px}
+.kort li::before{content:"";position:absolute;left:1px;top:13px;width:9px;height:5px;
+  border-left:2px solid var(--klar);border-bottom:2px solid var(--klar);transform:rotate(-45deg)}
+.kort .pris{margin-top:18px;font-weight:750;font-size:17px}
+.kort .pris small{font-weight:500;color:var(--lys);font-size:13.5px}
+.lofte{display:grid;gap:30px;margin-top:42px}
+@media(min-width:800px){.lofte{grid-template-columns:repeat(4,1fr)}}
+.lofte h3{font-size:17px}
+.lofte p{margin-top:8px;color:var(--grå);font-size:15px}
+.lofte .tall{font-size:30px;font-weight:800;color:var(--klar);letter-spacing:-.03em}
+.kontakt{display:grid;gap:36px;margin-top:38px}
+@media(min-width:780px){.kontakt{grid-template-columns:1fr 1fr}}
+.stor{font-size:32px;font-weight:800;color:var(--mork);text-decoration:none;display:inline-block;margin-top:10px;letter-spacing:-.02em}
+.slutt{background:var(--mork);color:#fff}
+.slutt h2{max-width:20ch}
+.slutt p{margin-top:16px;color:#9FB5AE;max-width:50ch}
+.bunn{padding:34px 0;color:var(--lys);font-size:14px;border-top:1px solid var(--kant)}
+.bunn .inn{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.demo{position:fixed;left:0;right:0;bottom:0;background:var(--mork);color:#fff;text-align:center;
+  padding:9px 14px;font-size:13px;font-weight:650;z-index:20}
+body{padding-bottom:40px}
+</style></head><body>
+
+<header class="topp"><div class="inn">
+  <a class="logo" href="#"><span class="drape"></span>Klarvik Renhold</a>
+  <nav>
+    <a href="#tjenester">Tjenester</a><a href="#lofte">Slik jobber vi</a><a href="#kontakt">Kontakt</a>
+    <a class="kn" href="#kontakt">Be om tilbud</a>
+  </nav>
+</div></header>
+
+<div class="helt"><div class="inn"><div class="rad">
+  <div>
+    <h1>Samme team på kontoret hver uke.</h1>
+    <p>De fleste byttene vi får inn skyldes ikke pris, men at det kommer nye folk hver gang og at kvaliteten svinger. Hos oss følger det samme laget ditt bygg.</p>
+    <div class="knapper">
+      <a class="kn" href="#kontakt">Be om tilbud</a>
+      <a class="kn alt" href="tel:+4722000000">Ring 22 00 00 00</a>
+    </div>
+    <p class="under">Svar på tilbud innen to virkedager · Oppsigelse én måned, ingen binding utover det</p>
+  </div>
+  <div class="panel">
+    <h3>Eksempel: kontor på 300 m²</h3>
+    <div class="linje"><span>Renhold tre dager i uka</span><b>8 900,–</b></div>
+    <div class="linje"><span>Renhold fem dager i uka</span><b>13 400,–</b></div>
+    <div class="linje"><span>Vinduer, to ganger i året</span><b>3 200,–</b></div>
+    <div class="linje"><span>Forbruksmateriell</span><b>inkludert</b></div>
+    <div class="fot">Priser per måned eks. mva. Endelig pris settes etter befaring, som er gratis.</div>
+  </div>
+</div></div></div>
+
+<section id="tjenester"><div class="inn">
+  <div class="merk">Tjenester</div>
+  <h2>Hva vi tar oss av</h2>
+  <p class="ingress">Vi jobber mest med faste avtaler for kontor, borettslag og mindre næringsbygg i Oslo. Engangsoppdrag tar vi også når vi har kapasitet.</p>
+  <div class="rute">
+    <div class="kort">
+      <h3>Kontorrenhold</h3>
+      <ul><li>Pulter, møterom og fellesarealer</li><li>Kjøkken og oppvaskmaskin</li><li>Toaletter og påfyll av forbruksvarer</li><li>Avfall ut og kildesortering</li></ul>
+      <div class="pris">fra 6 400,– <small>per måned</small></div>
+    </div>
+    <div class="kort">
+      <h3>Trappevask</h3>
+      <ul><li>Oppganger, heis og inngangsparti</li><li>Fast ukedag, samme tid hver gang</li><li>Vinterrutine med salt og matter</li><li>Avviksmelding til styret</li></ul>
+      <div class="pris">fra 2 900,– <small>per oppgang per måned</small></div>
+    </div>
+    <div class="kort">
+      <h3>Flytte- og sluttvask</h3>
+      <ul><li>Etter takst- og meglerstandard</li><li>Hvitevarer innvendig</li><li>Vinduer inn- og utvendig</li><li>Omlevering hvis noe ikke er godkjent</li></ul>
+      <div class="pris">fra 4 800,– <small>leilighet inntil 70 m²</small></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="lofte" class="flate"><div class="inn">
+  <div class="merk">Slik jobber vi</div>
+  <h2>Fire ting vi faktisk holder</h2>
+  <div class="lofte">
+    <div><div class="tall">1</div><h3>Samme folk</h3><p>Du får navn og telefonnummer til dem som kommer. Ved ferie varsler vi før, ikke etter.</p></div>
+    <div><div class="tall">2</div><h3>Skriftlig oppgaveliste</h3><p>Vi avtaler nøyaktig hva som gjøres hvor ofte, og den lista henger i bygget.</p></div>
+    <div><div class="tall">3</div><h3>Faste folk på lønn</h3><p>Egne ansatte med tariffestet lønn. Ingen underleverandører vi ikke kjenner.</p></div>
+    <div><div class="tall">4</div><h3>Én måneds oppsigelse</h3><p>Er du ikke fornøyd, går du. Vi vil heller rette opp enn å holde deg fast i en kontrakt.</p></div>
+  </div>
+</div></section>
+
+<section id="kontakt"><div class="inn">
+  <div class="merk">Kontakt</div>
+  <h2>Be om et tilbud</h2>
+  <div class="kontakt">
+    <div>
+      <p class="ingress" style="margin-top:0">Fortell oss hvor stort lokalet er og hvor ofte dere trenger renhold, så kommer vi på en gratis befaring og gir skriftlig pris etterpå.</p>
+      <p style="color:var(--grå);margin-top:16px">Vi dekker Oslo og nærmeste del av Bærum og Lørenskog.</p>
+      <a class="stor" href="tel:+4722000000">22 00 00 00</a>
+      <p style="margin-top:12px"><a href="mailto:post@klarvikrenhold.no">post@klarvikrenhold.no</a></p>
+      <p style="color:var(--lys);margin-top:14px;font-size:15px">Ulvenveien 00, 0581 Oslo<br>Org.nr 000 000 000 MVA · Godkjent renholdsvirksomhet</p>
+    </div>
+    <div class="panel">
+      <h3>Det vi trenger å vite</h3>
+      <div class="linje"><span>Hvor mange kvadratmeter?</span></div>
+      <div class="linje"><span>Hvor mange dager i uka?</span></div>
+      <div class="linje"><span>Kveld eller i arbeidstiden?</span></div>
+      <div class="linje"><span>Har dere avtale i dag?</span></div>
+      <div class="fot">Ring eller send e-post med svarene, så har vi et tilbud klart innen to virkedager.</div>
+    </div>
+  </div>
+</div></section>
+
+<section class="slutt"><div class="inn">
+  <h2>Prøv oss i tre måneder</h2>
+  <p>Er dere ikke fornøyde, sier dere opp med én måneds varsel. Vi mener det er den eneste garantien som betyr noe i denne bransjen.</p>
+  <div class="knapper"><a class="kn hvit" href="tel:+4722000000">Ring 22 00 00 00</a>
+  <a class="kn" href="mailto:post@klarvikrenhold.no">Send e-post</a></div>
+</div></section>
+
+<footer class="bunn"><div class="inn">
+  <div>Klarvik Renhold AS · Ulvenveien 00, Oslo</div><div>22 00 00 00 · post@klarvikrenhold.no</div>
+</div></footer>
+
+<div class="demo">Demoside laget av Ravnon · Klarvik Renhold AS er en oppdiktet bedrift</div>
+</body></html>

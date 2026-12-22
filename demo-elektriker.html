@@ -1,0 +1,154 @@
+<!DOCTYPE html><html lang="no"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stenberg Elektro AS — elektriker i Oslo</title>
+<meta name="description" content="Stenberg Elektro AS. Elektriker i Oslo til bolig og næring. Fast pris på vanlige jobber, vakttelefon hele døgnet, samsvarserklæring på alt vi gjør.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--mork:#0F1822;--stal:#1B2A3A;--grå:#5A6775;--lys:#8D99A6;--kant:#DDE3E9;--flate:#F2F5F8;--hvit:#fff;--gul:#F0B429;--blaa:#1F5FA8}
+html{scroll-behavior:smooth}
+body{background:var(--hvit);color:var(--mork);font:17px/1.62 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.inn{max-width:1080px;margin:0 auto;padding:0 24px}
+h1,h2,h3{line-height:1.14;letter-spacing:-.022em;font-weight:750}
+a{color:var(--blaa)}
+.vakt{background:var(--gul);color:#231A02;font-size:14.5px;font-weight:650;padding:10px 0;text-align:center}
+.vakt a{color:#231A02;font-weight:800}
+.topp{position:sticky;top:0;z-index:9;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--kant)}
+.topp .inn{display:flex;align-items:center;justify-content:space-between;height:74px}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--mork)}
+.bolt{width:32px;height:32px;border-radius:7px;background:var(--mork);display:flex;align-items:center;justify-content:center}
+.bolt span{color:var(--gul);font-size:19px;line-height:1}
+.logo b{font-size:18.5px;font-weight:800;letter-spacing:-.02em}
+.logo i{font-style:normal;display:block;font-size:11.5px;color:var(--lys);font-weight:600;letter-spacing:.09em;text-transform:uppercase}
+.topp nav a{margin-left:24px;text-decoration:none;color:var(--grå);font-size:15.5px;font-weight:500}
+.topp nav a:hover{color:var(--mork)}
+.kn{display:inline-block;background:var(--mork);color:#fff!important;text-decoration:none;
+  padding:13px 24px;border-radius:7px;font-size:15.5px;font-weight:650}
+.kn:hover{background:#1B2A3A}
+.kn.gul{background:var(--gul);color:#231A02!important}
+.kn.alt{background:#fff;color:var(--mork)!important;border:1px solid var(--kant)}
+@media(max-width:800px){.topp nav a:not(.kn){display:none}}
+.helt{background:linear-gradient(165deg,var(--mork) 0%,var(--stal) 100%);color:#fff;padding:92px 0 84px}
+.helt h1{font-size:clamp(36px,5.4vw,56px);max-width:16ch}
+.helt p{margin-top:22px;color:#AEBBC8;font-size:19.5px;max-width:50ch}
+.knapper{display:flex;gap:13px;flex-wrap:wrap;margin-top:34px}
+.tillit{display:flex;gap:28px;flex-wrap:wrap;margin-top:44px;padding-top:28px;border-top:1px solid rgba(255,255,255,.14)}
+.tillit div{font-size:14.5px;color:#AEBBC8}
+.tillit b{display:block;color:#fff;font-size:22px;font-weight:750}
+section{padding:84px 0}
+section.flate{background:var(--flate);border-top:1px solid var(--kant);border-bottom:1px solid var(--kant)}
+.merk{font-size:12px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--blaa);margin-bottom:14px}
+h2{font-size:clamp(27px,3.7vw,38px);max-width:19ch}
+.ingress{margin-top:18px;max-width:58ch;color:var(--grå)}
+.rute{display:grid;gap:18px;margin-top:40px}
+@media(min-width:760px){.rute{grid-template-columns:repeat(3,1fr)}}
+.kort{background:#fff;border:1px solid var(--kant);border-radius:11px;padding:28px 26px}
+.kort h3{font-size:19px}
+.kort p{margin-top:11px;color:var(--grå);font-size:15.5px}
+.kort .fra{margin-top:16px;font-weight:750;color:var(--mork);font-size:16px}
+.kort .fra small{font-weight:500;color:var(--lys);font-size:13.5px}
+.steg{display:grid;gap:26px;margin-top:42px;counter-reset:n}
+@media(min-width:800px){.steg{grid-template-columns:repeat(4,1fr)}}
+.trinn{counter-increment:n}
+.trinn::before{content:counter(n);display:flex;align-items:center;justify-content:center;
+  width:36px;height:36px;border-radius:50%;background:var(--mork);color:var(--gul);font-weight:750;font-size:16px}
+.trinn h3{margin-top:14px;font-size:17px}
+.trinn p{margin-top:8px;color:var(--grå);font-size:15px}
+.kontakt{display:grid;gap:36px;margin-top:38px}
+@media(min-width:780px){.kontakt{grid-template-columns:1fr 1fr}}
+.stor{font-size:33px;font-weight:800;color:var(--mork);text-decoration:none;display:inline-block;margin-top:10px;letter-spacing:-.02em}
+.omrade{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
+.omrade span{background:#fff;border:1px solid var(--kant);border-radius:30px;padding:7px 15px;font-size:14px;color:var(--grå)}
+.slutt{background:var(--mork);color:#fff}
+.slutt h2{max-width:20ch}
+.slutt p{margin-top:16px;color:#AEBBC8;max-width:50ch}
+.bunn{padding:34px 0;color:var(--lys);font-size:14px;border-top:1px solid var(--kant)}
+.bunn .inn{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.demo{position:fixed;left:0;right:0;bottom:0;background:var(--gul);color:#231A02;text-align:center;
+  padding:9px 14px;font-size:13px;font-weight:700;z-index:20}
+body{padding-bottom:40px}
+</style></head><body>
+
+<div class="vakt">Strømbrudd eller noe som gnister? Vakttelefon hele døgnet — <a href="tel:+4722000000">22 00 00 00</a></div>
+
+<header class="topp"><div class="inn">
+  <a class="logo" href="#"><span class="bolt"><span>⚡</span></span><span><b>Stenberg Elektro</b><i>Aut. installatør · Oslo</i></span></a>
+  <nav>
+    <a href="#tjenester">Tjenester</a><a href="#slik">Slik jobber vi</a><a href="#omrade">Område</a>
+    <a class="kn" href="tel:+4722000000">Ring 22 00 00 00</a>
+  </nav>
+</div></header>
+
+<div class="helt"><div class="inn">
+  <h1>Elektriker som kommer når vi sier vi kommer.</h1>
+  <p>Bolig og mindre næringsbygg i Oslo. Du får fast pris før vi begynner på de vanlige jobbene, og samsvarserklæring når vi er ferdige.</p>
+  <div class="knapper">
+    <a class="kn gul" href="tel:+4722000000">Ring 22 00 00 00</a>
+    <a class="kn alt" href="mailto:post@stenbergelektro.no">Be om pristilbud</a>
+  </div>
+  <div class="tillit">
+    <div><b>Aut.</b>Registrert i Elvirksomhetsregisteret</div>
+    <div><b>24/7</b>Vakttelefon ved akutte feil</div>
+    <div><b>5 år</b>Garanti på eget arbeid</div>
+    <div><b>2009</b>Drevet i Oslo siden</div>
+  </div>
+</div></div>
+
+<section id="tjenester"><div class="inn">
+  <div class="merk">Tjenester</div>
+  <h2>Det vi gjør oftest</h2>
+  <p class="ingress">Prisene under er faste og inkluderer arbeid, framkjøring og vanlig materiell. Er jobben større, kommer vi og ser på den før vi gir pris — det koster ingenting.</p>
+  <div class="rute">
+    <div class="kort"><h3>Ladeboks til elbil</h3><p>Montering, jordfeilvern og tilkobling i sikringsskap. Vi melder fra til nettselskapet for deg.</p><div class="fra">fra 11 900,– <small>ferdig montert</small></div></div>
+    <div class="kort"><h3>Nytt sikringsskap</h3><p>Bytte fra gamle skrusikringer til automatsikringer og jordfeilbryter. Vanligvis én dag.</p><div class="fra">fra 18 500,– <small>leilighet</small></div></div>
+    <div class="kort"><h3>Punkter og uttak</h3><p>Nye stikkontakter, lyspunkt, downlights eller varmekabeltermostat.</p><div class="fra">fra 2 400,– <small>første punkt</small></div></div>
+    <div class="kort"><h3>El-sjekk av bolig</h3><p>Gjennomgang av anlegget med skriftlig rapport. Mange forsikringsselskap gir rabatt etterpå.</p><div class="fra">3 200,– <small>fast pris</small></div></div>
+    <div class="kort"><h3>Feilsøking</h3><p>Jordfeil, sikringer som går, eller lys som blinker. Vi finner årsaken og retter den.</p><div class="fra">1 450,– <small>første time</small></div></div>
+    <div class="kort"><h3>Næring og fellesareal</h3><p>Butikk, kontor eller oppgang i borettslag. Internkontroll og utbedring etter el-tilsyn.</p><div class="fra">etter befaring <small>uforpliktende</small></div></div>
+  </div>
+</div></section>
+
+<section id="slik" class="flate"><div class="inn">
+  <div class="merk">Slik jobber vi</div>
+  <h2>Fire steg, ingen overraskelser</h2>
+  <div class="steg">
+    <div class="trinn"><h3>Du ringer</h3><p>Vi svarer, eller ringer tilbake samme dag. Fortell hva det gjelder.</p></div>
+    <div class="trinn"><h3>Pris før start</h3><p>Fast pris på vanlige jobber. Større oppdrag får skriftlig tilbud etter befaring.</p></div>
+    <div class="trinn"><h3>Vi gjør jobben</h3><p>Avtalt dag og tidspunkt. Vi rydder etter oss før vi drar.</p></div>
+    <div class="trinn"><h3>Papirene</h3><p>Samsvarserklæring og dokumentasjon på e-post. Du trenger den ved salg.</p></div>
+  </div>
+</div></section>
+
+<section id="omrade"><div class="inn">
+  <div class="merk">Område og kontakt</div>
+  <h2>Vi kjører i hele Oslo</h2>
+  <div class="kontakt">
+    <div>
+      <p class="ingress" style="margin-top:0">Ingen framkjøring innenfor Ring 3 på avtalte oppdrag. Utenfor kjører vi også, men da kommer det et tillegg vi sier fra om på forhånd.</p>
+      <div class="omrade">
+        <span>Grünerløkka</span><span>Torshov</span><span>Sagene</span><span>St. Hanshaugen</span>
+        <span>Frogner</span><span>Majorstuen</span><span>Nordre Aker</span><span>Bjerke</span>
+        <span>Østensjø</span><span>Nordstrand</span><span>Alna</span><span>Søndre Nordstrand</span>
+      </div>
+    </div>
+    <div>
+      <p style="color:var(--grå)">Telefonen er åpen hverdager 07–16, og vakttelefonen hele døgnet ved akutte feil.</p>
+      <a class="stor" href="tel:+4722000000">22 00 00 00</a>
+      <p style="margin-top:12px"><a href="mailto:post@stenbergelektro.no">post@stenbergelektro.no</a></p>
+      <p style="color:var(--lys);margin-top:14px;font-size:15px">Stenberggata 00, 0170 Oslo<br>Org.nr 000 000 000 MVA</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="slutt"><div class="inn">
+  <h2>Skal vi se på det?</h2>
+  <p>Befaring er gratis og uforpliktende. Ring, så avtaler vi et tidspunkt som passer deg.</p>
+  <div class="knapper"><a class="kn gul" href="tel:+4722000000">Ring 22 00 00 00</a>
+  <a class="kn alt" href="mailto:post@stenbergelektro.no">Send e-post</a></div>
+</div></section>
+
+<footer class="bunn"><div class="inn">
+  <div>Stenberg Elektro AS · Stenberggata 00, Oslo</div><div>22 00 00 00 · post@stenbergelektro.no</div>
+</div></footer>
+
+<div class="demo">Demoside laget av Ravnon · Stenberg Elektro AS er en oppdiktet bedrift</div>
+</body></html>

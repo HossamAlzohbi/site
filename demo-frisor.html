@@ -1,0 +1,159 @@
+<!DOCTYPE html><html lang="no"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lerke Salong — frisør på Torshov</title>
+<meta name="description" content="Lerke Salong på Torshov. Klipp, farge og styling for alle. Prisliste, åpningstider og timebestilling på telefon.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--blekk:#221F1D;--mild:#6B625C;--lys:#A49A93;--kant:#E8E1DA;--flate:#F7F3EF;--hvit:#FFFDFB;--rose:#B4705F}
+html{scroll-behavior:smooth}
+body{background:var(--hvit);color:var(--blekk);font:17px/1.65 "Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.inn{max-width:1040px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-weight:500;line-height:1.14;letter-spacing:-.02em}
+a{color:var(--rose)}
+.topp{position:sticky;top:0;z-index:9;background:rgba(255,253,251,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--kant)}
+.topp .inn{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{font-size:22px;font-weight:500;letter-spacing:.02em;text-decoration:none;color:var(--blekk)}
+.logo em{font-style:normal;color:var(--rose)}
+.topp nav a{margin-left:24px;text-decoration:none;color:var(--mild);font-size:15px}
+.topp nav a:hover{color:var(--blekk)}
+.kn{display:inline-block;background:var(--rose);color:#fff!important;text-decoration:none;
+  padding:13px 24px;border-radius:40px;font-size:15.5px;font-weight:500}
+.kn:hover{background:#9D5B4B}
+.kn.alt{background:transparent;color:var(--blekk)!important;border:1px solid var(--kant)}
+.kn.alt:hover{background:var(--flate)}
+@media(max-width:760px){.topp nav a:not(.kn){display:none}}
+.helt{padding:96px 0 84px;background:linear-gradient(170deg,var(--flate) 0%,var(--hvit) 72%)}
+.helt .rad{display:grid;gap:44px;align-items:center}
+@media(min-width:880px){.helt .rad{grid-template-columns:1.05fr .95fr}}
+.helt h1{font-size:clamp(38px,5.6vw,58px);max-width:15ch}
+.helt p{margin-top:22px;color:var(--mild);font-size:19.5px;max-width:44ch}
+.knapper{display:flex;gap:13px;flex-wrap:wrap;margin-top:34px}
+.under{margin-top:18px;color:var(--lys);font-size:14.5px}
+.bilde{aspect-ratio:4/5;border-radius:180px 180px 14px 14px;background:
+  radial-gradient(70% 55% at 50% 28%,#E9D3C8,transparent 70%),
+  linear-gradient(160deg,#D9C4B6,#C6A898 55%,#B4705F);position:relative;overflow:hidden}
+.bilde::after{content:"";position:absolute;inset:auto 0 0 0;height:46%;
+  background:linear-gradient(180deg,transparent,rgba(34,31,29,.22))}
+@media(max-width:879px){.bilde{display:none}}
+section{padding:86px 0;border-top:1px solid var(--kant)}
+.merk{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--rose);margin-bottom:14px}
+h2{font-size:clamp(27px,3.7vw,38px);max-width:18ch}
+.ingress{margin-top:18px;max-width:58ch;color:var(--mild)}
+.prisliste{margin-top:40px;display:grid;gap:34px}
+@media(min-width:820px){.prisliste{grid-template-columns:1fr 1fr;gap:34px 60px}}
+.gruppe h3{font-size:17px;letter-spacing:.04em;text-transform:uppercase;color:var(--lys);font-weight:600;
+  padding-bottom:12px;border-bottom:1px solid var(--kant)}
+.linje{display:flex;justify-content:space-between;gap:16px;padding:15px 0;border-bottom:1px solid var(--kant)}
+.linje .navn{font-size:16.5px}
+.linje .tid{color:var(--lys);font-size:13.5px;margin-top:3px}
+.linje .pris{font-weight:600;white-space:nowrap}
+.folk{display:grid;gap:22px;margin-top:42px}
+@media(min-width:760px){.folk{grid-template-columns:repeat(3,1fr)}}
+.person{background:var(--flate);border-radius:14px;padding:28px 24px}
+.sirkel{width:52px;height:52px;border-radius:50%;background:linear-gradient(145deg,#D9C4B6,#B4705F);
+  display:flex;align-items:center;justify-content:center;color:#fff;font-size:19px;font-weight:600}
+.person h3{margin-top:16px;font-size:18px}
+.person p{margin-top:8px;color:var(--mild);font-size:15px}
+.kontakt{display:grid;gap:34px}
+@media(min-width:780px){.kontakt{grid-template-columns:1fr 1fr}}
+.tid-rad{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--kant)}
+.tid-rad span:last-child{color:var(--mild)}
+.stor{font-size:31px;font-weight:600;color:var(--rose);text-decoration:none;display:inline-block;margin-top:12px}
+.slutt{background:var(--flate);border-top:1px solid var(--kant);text-align:center}
+.slutt h2{margin:0 auto;max-width:20ch}
+.slutt p{margin:16px auto 0;max-width:46ch;color:var(--mild)}
+.slutt .knapper{justify-content:center}
+.bunn{padding:36px 0;border-top:1px solid var(--kant);color:var(--lys);font-size:14px}
+.bunn .inn{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.demo{position:fixed;left:0;right:0;bottom:0;background:var(--blekk);color:#fff;text-align:center;
+  padding:9px 14px;font-size:13px;font-weight:600;z-index:20}
+body{padding-bottom:40px}
+</style></head><body>
+
+<header class="topp"><div class="inn">
+  <a class="logo" href="#">Lerke<em>.</em></a>
+  <nav>
+    <a href="#priser">Priser</a><a href="#oss">Hos oss</a><a href="#apent">Åpningstider</a>
+    <a class="kn" href="tel:+4722000000">Bestill time</a>
+  </nav>
+</div></header>
+
+<div class="helt"><div class="inn"><div class="rad">
+  <div>
+    <h1>Klippen du faktisk ba om.</h1>
+    <p>Liten salong på Torshov. Vi tar oss tid til å snakke om håret ditt før saksen kommer fram, og vi sier fra hvis vi tror noe annet kler deg bedre.</p>
+    <div class="knapper">
+      <a class="kn" href="tel:+4722000000">Ring 22 00 00 00</a>
+      <a class="kn alt" href="#priser">Se prisene</a>
+    </div>
+    <p class="under">Som regel ledig time innen to–tre dager · Vi tar kort og Vipps</p>
+  </div>
+  <div class="bilde"></div>
+</div></div></div>
+
+<section id="priser"><div class="inn">
+  <div class="merk">Priser</div>
+  <h2>Hele prislisten, uten stjerner og småskrift</h2>
+  <p class="ingress">Prisen avhenger av hvor langt håret er og hvor lang tid det tar — ikke av hvem du er. Er du usikker, ring, så sier vi hva det lander på.</p>
+  <div class="prisliste">
+    <div class="gruppe">
+      <h3>Klipp</h3>
+      <div class="linje"><div><div class="navn">Klipp, kort hår</div><div class="tid">30 min</div></div><div class="pris">590,–</div></div>
+      <div class="linje"><div><div class="navn">Klipp, langt hår</div><div class="tid">45 min</div></div><div class="pris">790,–</div></div>
+      <div class="linje"><div><div class="navn">Klipp med vask og føn</div><div class="tid">60 min</div></div><div class="pris">950,–</div></div>
+      <div class="linje"><div><div class="navn">Barn under 12</div><div class="tid">25 min</div></div><div class="pris">390,–</div></div>
+      <div class="linje"><div><div class="navn">Pensjonist, hverdag før 14</div><div class="tid">30 min</div></div><div class="pris">490,–</div></div>
+    </div>
+    <div class="gruppe">
+      <h3>Farge og behandling</h3>
+      <div class="linje"><div><div class="navn">Helfarge</div><div class="tid">90 min</div></div><div class="pris">1 450,–</div></div>
+      <div class="linje"><div><div class="navn">Striper, halvt hode</div><div class="tid">2 t</div></div><div class="pris">1 850,–</div></div>
+      <div class="linje"><div><div class="navn">Balayage</div><div class="tid">2–3 t</div></div><div class="pris">fra 2 400,–</div></div>
+      <div class="linje"><div><div class="navn">Hårkur, i tillegg</div><div class="tid">15 min</div></div><div class="pris">250,–</div></div>
+      <div class="linje"><div><div class="navn">Styling til fest</div><div class="tid">45 min</div></div><div class="pris">890,–</div></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="oss"><div class="inn">
+  <div class="merk">Hos oss</div>
+  <h2>Tre stoler, og vi kjenner kundene våre</h2>
+  <div class="folk">
+    <div class="person"><div class="sirkel">M</div><h3>Mariam</h3><p>Fargespesialist. Tolv år i faget, og den du skal til hvis håret har blitt feil farge et annet sted.</p></div>
+    <div class="person"><div class="sirkel">J</div><h3>Jonas</h3><p>Klipp og skjegg. Rask uten å stresse, og god på kort hår som skal vokse ut pent.</p></div>
+    <div class="person"><div class="sirkel">A</div><h3>Amina</h3><p>Krøller og tekstur. Jobber mest med naturlig hår og lærer deg hvordan du steller det hjemme.</p></div>
+  </div>
+</div></section>
+
+<section id="apent"><div class="inn">
+  <div class="merk">Åpningstider og vei</div>
+  <h2>Finn oss</h2>
+  <div class="kontakt">
+    <div style="margin-top:28px">
+      <div class="tid-rad"><span>Mandag</span><span>Stengt</span></div>
+      <div class="tid-rad"><span>Tirsdag – fredag</span><span>10:00 – 18:00</span></div>
+      <div class="tid-rad"><span>Torsdag, langåpent</span><span>10:00 – 20:00</span></div>
+      <div class="tid-rad"><span>Lørdag</span><span>10:00 – 16:00</span></div>
+      <div class="tid-rad"><span>Søndag</span><span>Stengt</span></div>
+    </div>
+    <div style="margin-top:28px">
+      <p style="color:var(--mild)">Timebestilling på telefon i åpningstiden. Rekker du ikke å ringe, send en melding, så ringer vi tilbake.</p>
+      <a class="stor" href="tel:+4722000000">22 00 00 00</a>
+      <p style="margin-top:12px"><a href="mailto:post@lerkesalong.no">post@lerkesalong.no</a></p>
+      <p style="color:var(--lys);margin-top:14px;font-size:15px">Vogts gate 00, 0474 Oslo<br>Fem minutter fra Torshov torg</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="slutt"><div class="inn">
+  <h2>Trenger du time?</h2>
+  <p>Ring oss, så finner vi et tidspunkt som passer. Vi har som regel noe ledig i løpet av uka.</p>
+  <div class="knapper"><a class="kn" href="tel:+4722000000">Ring 22 00 00 00</a></div>
+</div></section>
+
+<footer class="bunn"><div class="inn">
+  <div>Lerke Salong · Vogts gate 00, Oslo</div><div>22 00 00 00 · post@lerkesalong.no</div>
+</div></footer>
+
+<div class="demo">Demoside laget av Ravnon · Lerke Salong er en oppdiktet bedrift</div>
+</body></html>
