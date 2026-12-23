@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ravnon — har dere en idé til en app?</title>
+<meta name="description" content="Beskriv appen med egne ord, så bygger jeg den til fast pris fra 12 900 kr. Dere prøver og godkjenner den, og får kildekoden. Utgivelse og drift tar dere dere av selv.">
+<meta name="claude:search" content="Norsk underside for Ravnon om apper til små bedrifter: kunden beskriver appen, Hossam Alzohbi bygger den til fast pris, kunden prøver og godkjenner, og får kildekoden. Utgivelse, hosting og drift er kundens ansvar. Har et eksempel som kan prøves, for den oppdiktede bedriften Klarvik Renhold. Varmt papirhvitt design med serif-overskrifter og kobberaksent.">
+<style>
+:root{
+  --blekk:#14110F; --dempet:#564E47; --svak:#8A7E73;
+  --kant:#E6DED2; --kant-s:#D6CBBA; --flate:#F6F1E8; --papir:#FDFBF7;
+  --kobber:#A24B12; --kobber-m:#FBF0E4; --kobber-d:#7E390B;
+  --roed:#9B2C17; --gronn:#3F6B33;
+  --bredde:1080px;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --serif:ui-serif,Georgia,"Iowan Old Style","Times New Roman",serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--papir);color:var(--blekk);
+  font:17.5px/1.66 var(--serif);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.inn{max-width:var(--bredde);margin:0 auto;padding:0 28px}
+h1,h2,h3{font-family:var(--serif);letter-spacing:-.014em;line-height:1.16;font-weight:700}
+a{color:var(--kobber)}
+section{padding:82px 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ---------- topp ---------- */
+.topp{padding:18px 0;border-bottom:1px solid var(--kant);background:var(--papir);
+  position:sticky;top:0;z-index:20}
+.topp .inn{display:flex;justify-content:space-between;align-items:center;gap:18px}
+.logo{font-family:var(--sans);font-weight:680;font-size:19.5px;letter-spacing:-.015em;
+  text-decoration:none;color:var(--blekk)}
+.logo span{color:var(--kobber)}
+.topp nav{font-family:var(--sans);font-size:14.5px}
+.topp nav a{color:var(--dempet);text-decoration:none;margin-left:24px}
+.topp nav a:hover{color:var(--blekk)}
+.topp .nav-knapp{background:var(--blekk);color:var(--papir);padding:9px 16px;border-radius:3px;font-weight:560}
+.topp .nav-knapp:hover{background:var(--kobber);color:#fff}
+@media(max-width:760px){.topp nav a:not(.nav-knapp){display:none}.topp nav a{margin-left:0}}
+
+/* ---------- felles ---------- */
+.merk{font-family:var(--sans);font-size:11.5px;font-weight:680;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--kobber);margin-bottom:15px}
+.knapp{display:inline-block;background:var(--kobber);color:#fff;text-decoration:none;
+  font-family:var(--sans);padding:14px 26px;border-radius:3px;font-weight:580;font-size:15.5px}
+.knapp:hover{background:var(--kobber-d)}
+.knapp.sek{background:transparent;color:var(--blekk);border:1px solid var(--kant-s)}
+.knapp.sek:hover{background:var(--flate);border-color:var(--blekk)}
+.knapper{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+
+/* ---------- helt ---------- */
+.helt{padding:84px 0 76px}
+.helt .rad{display:grid;gap:52px;align-items:center}
+@media(min-width:900px){.helt .rad{grid-template-columns:1.08fr .92fr;gap:64px}}
+.helt h1{font-size:clamp(35px,4.9vw,53px);max-width:16ch}
+.helt .ingress{font-size:19.5px;color:var(--dempet);max-width:50ch;margin-top:24px}
+.helt .under{font-family:var(--sans);font-size:13.5px;color:var(--svak);margin-top:20px}
+
+/* eksempelkort */
+.prove{background:#fff;border:1px solid var(--kant);border-radius:6px;overflow:hidden;
+  box-shadow:0 1px 2px rgba(20,17,15,.04),0 12px 28px -14px rgba(20,17,15,.16)}
+.prove .pt{display:flex;justify-content:space-between;align-items:center;gap:14px;
+  padding:15px 20px;border-bottom:1px solid var(--kant);background:var(--flate)}
+.prove .pt .nav{font-family:var(--sans);font-size:14.5px;font-weight:620}
+.prove .pt .ex{font-family:var(--sans);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--svak)}
+.kar{display:flex;align-items:center;gap:16px;padding:22px 20px;border-bottom:1px solid var(--kant)}
+.kar .bok{width:54px;height:54px;flex:none;border-radius:5px;background:var(--roed);color:#fff;
+  font-family:var(--sans);font-weight:720;font-size:28px;display:flex;align-items:center;justify-content:center}
+.kar .tx{font-family:var(--sans);font-size:14px;color:var(--dempet);line-height:1.5}
+.kar .tx b{display:block;color:var(--blekk);font-size:15.5px;margin-bottom:3px}
+.funn{list-style:none;font-family:var(--sans);font-size:14px}
+.funn li{display:flex;gap:11px;padding:12px 20px;border-bottom:1px solid var(--kant);align-items:flex-start}
+.funn li:last-child{border-bottom:0}
+.pil{width:16px;height:16px;flex:none;margin-top:3px}
+.funn .t{color:var(--blekk)}
+.funn .d{color:var(--svak);font-size:13px;display:block;margin-top:2px}
+
+/* ---------- tall ---------- */
+.tall{background:var(--flate);border-top:1px solid var(--kant);border-bottom:1px solid var(--kant)}
+.tall .rutenett{display:grid;gap:34px;margin-top:34px}
+@media(min-width:720px){.tall .rutenett{grid-template-columns:repeat(3,1fr);gap:44px}}
+.tall .n{font-size:clamp(42px,6vw,58px);font-weight:700;line-height:1;color:var(--kobber);
+  letter-spacing:-.03em}
+.tall .e{font-family:var(--sans);font-size:14.5px;color:var(--dempet);margin-top:12px;max-width:30ch}
+.tall .kilde{font-family:var(--sans);font-size:13px;color:var(--svak);margin-top:34px;
+  padding-top:22px;border-top:1px solid var(--kant-s)}
+
+/* ---------- tjenester ---------- */
+.tjenester .rutenett{display:grid;gap:20px;margin-top:34px}
+@media(min-width:820px){.tjenester .rutenett{grid-template-columns:1.25fr .75fr}}
+.kort{display:block;text-decoration:none;color:inherit;background:#fff;
+  border:1px solid var(--kant);border-radius:6px;padding:32px}
+a.kort:hover{border-color:var(--kobber);box-shadow:0 10px 26px -16px rgba(20,17,15,.26)}
+.kort .status{font-family:var(--sans);font-size:11.5px;font-weight:680;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--gronn);display:flex;align-items:center;gap:7px;margin-bottom:16px}
+.kort .prikk{width:7px;height:7px;border-radius:50%;background:var(--gronn)}
+.kort h3{font-size:24px;max-width:22ch}
+.kort p{color:var(--dempet);margin-top:13px;font-size:16.5px}
+.kort .liste{list-style:none;font-family:var(--sans);font-size:14.5px;color:var(--dempet);margin-top:20px}
+.kort .liste li{padding:7px 0 7px 22px;position:relative}
+.kort .liste li::before{content:"";position:absolute;left:0;top:14px;width:11px;height:1.5px;
+  background:var(--kobber)}
+.kort .gaa{font-family:var(--sans);color:var(--kobber);font-weight:580;margin-top:24px;
+  display:inline-block;font-size:15px}
+.kort.kommer{background:transparent;border-style:dashed;border-color:var(--kant-s)}
+.kort.kommer .status{color:var(--svak)}
+.kort.kommer .prikk{background:var(--svak)}
+.kort.kommer h3{color:var(--dempet);font-size:21px}
+
+/* ---------- metode ---------- */
+.metode{background:var(--blekk);color:var(--papir);padding:92px 0}
+.metode .merk{color:#C98A52}
+.metode h2{color:#fff;max-width:18ch}
+.metode .punkter{display:grid;gap:2px;margin-top:40px;background:#2A2522;border:1px solid #2A2522}
+@media(min-width:760px){.metode .punkter{grid-template-columns:1fr 1fr}}
+.metode .p{background:var(--blekk);padding:30px}
+.metode .num{font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.1em;
+  color:#C98A52;margin-bottom:12px}
+.metode h3{font-size:19px;color:#fff}
+.metode p{color:#B8ADA3;margin-top:10px;font-size:16px}
+
+/* ---------- hvem ---------- */
+.hvem .rad{display:grid;gap:44px}
+@media(min-width:860px){.hvem .rad{grid-template-columns:.9fr 1.1fr;gap:60px}}
+.hvem p{color:var(--dempet);margin-top:16px;max-width:56ch}
+.hvem p strong{color:var(--blekk);font-weight:700}
+.aapen{background:var(--kobber-m);border-left:3px solid var(--kobber);padding:26px 28px;border-radius:0 5px 5px 0}
+.aapen h3{font-size:18px}
+.aapen p{margin-top:11px;font-size:16px}
+
+/* ---------- slutt ---------- */
+.slutt{background:var(--flate);border-top:1px solid var(--kant);text-align:center}
+.slutt h2{font-size:clamp(28px,3.6vw,38px);max-width:20ch;margin:0 auto}
+.slutt p{margin:18px auto 0;color:var(--dempet);max-width:50ch}
+.slutt .knapper{justify-content:center}
+.slutt .kontakt{font-family:var(--sans);margin-top:26px;font-size:14.5px;color:var(--svak)}
+.kontakt a,.under a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.bunn{padding:30px 0;font-family:var(--sans);font-size:13.5px;color:var(--svak);
+  border-top:1px solid var(--kant)}
+.bunn .inn{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+/* ---------- egne klasser for denne siden ---------- */
+.undermerke{font-family:var(--sans);font-size:13.5px;color:var(--svak);white-space:nowrap}
+.merkeblokk{display:flex;align-items:baseline;gap:13px;min-width:0}
+@media(max-width:860px){.undermerke{display:none}}
+.helt.smal .rad{display:block}
+.helt.smal h1{max-width:21ch}
+.helt.smal .ingress{max-width:62ch;font-size:20px}
+.brod{max-width:62ch;margin-top:20px;color:var(--dempet)}
+.brod p+p{margin-top:16px}
+.boks{margin-top:34px;background:var(--kobber-m);border-left:3px solid var(--kobber);
+  padding:26px 28px;border-radius:0 5px 5px 0;max-width:62ch}
+.boks .etikett{font-family:var(--sans);font-size:11.5px;font-weight:680;letter-spacing:.11em;
+  text-transform:uppercase;color:var(--kobber)}
+.boks p{margin-top:11px;font-size:16.5px}
+.maal .rute{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-top:36px}
+.maal .boksrute{background:#fff;border:1px solid var(--kant);border-radius:6px;padding:24px}
+.maal .stor{font-size:40px;font-weight:700;letter-spacing:-.03em;line-height:1;color:var(--kobber);
+  font-family:var(--serif)}
+.maal .tekst{font-family:var(--sans);margin-top:10px;font-size:14.5px;color:var(--dempet)}
+.feiltabell{width:100%;border-collapse:collapse;margin-top:36px;font-family:var(--sans);font-size:15px}
+.feiltabell th{text-align:left;font-weight:680;font-size:12px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--svak);padding:0 0 11px;border-bottom:1px solid var(--kant-s)}
+.feiltabell td{padding:13px 0;border-bottom:1px solid var(--kant);color:var(--dempet)}
+.feiltabell td:first-child{color:var(--blekk)}
+.feiltabell td:last-child,.feiltabell th:last-child{text-align:right;white-space:nowrap}
+.forbehold{font-family:var(--sans);font-size:13.5px;color:var(--svak);margin-top:30px;
+  padding-top:22px;border-top:1px solid var(--kant-s);max-width:70ch}
+.pakker{display:grid;grid-template-columns:repeat(auto-fit,minmax(272px,1fr));gap:20px;margin-top:36px}
+.pakke{background:#fff;border:1px solid var(--kant);border-radius:6px;padding:30px 28px;
+  display:flex;flex-direction:column}
+.pakke.frem{border-color:var(--kobber);background:var(--kobber-m)}
+.pakke h3{font-size:20px}
+.pakke .belop{font-family:var(--serif);font-size:29px;font-weight:700;letter-spacing:-.025em;margin-top:13px}
+.pakke .belop small{font-family:var(--sans);font-size:14px;font-weight:400;color:var(--dempet);letter-spacing:0}
+.pakke .belop2{font-family:var(--serif);font-size:23px;font-weight:700;letter-spacing:-.02em;margin-top:7px}
+.pakke .belop2 small{font-family:var(--sans);font-size:13.5px;font-weight:400;color:var(--dempet);letter-spacing:0}
+.pakke .skille{margin-top:16px;padding-top:15px;border-top:1px solid var(--kant-s);font-family:var(--sans);font-size:13.5px;color:var(--svak)}
+.pakke ul{list-style:none;margin-top:19px;font-family:var(--sans);font-size:14.5px;
+  color:var(--dempet);flex:1}
+.pakke li{padding:7px 0 7px 22px;position:relative}
+.pakke li::before{content:"";position:absolute;left:0;top:14px;width:11px;height:1.5px;background:var(--kobber)}
+.eier{margin-top:34px;max-width:62ch}
+.eier h3{font-size:19px}
+.eier p{color:var(--dempet);margin-top:12px;font-size:16.5px}
+/* ---------- egne klasser for app-siden ---------- */
+h1,h2{text-wrap:balance}
+.steg{list-style:none;margin-top:34px;max-width:760px;border-top:1px solid var(--kant-s)}
+.steg li{display:grid;grid-template-columns:44px 1fr;gap:4px 14px;padding:22px 0;border-bottom:1px solid var(--kant)}
+.steg .nr{font-family:var(--serif);font-size:27px;font-weight:700;line-height:1.1;color:var(--kobber)}
+.steg h3{font-size:20px}
+.steg p{color:var(--dempet);margin-top:8px;font-size:16.5px}
+.eksempel{background:var(--flate);border-top:1px solid var(--kant);border-bottom:1px solid var(--kant)}
+.eksempel .to{display:grid;gap:44px;margin-top:38px}
+@media(min-width:900px){.eksempel .to{grid-template-columns:1fr 396px;gap:64px;align-items:start}}
+.vei h3{font-size:19px;margin-top:34px}
+.vei h3:first-child{margin-top:0}
+.vei p{color:var(--dempet);margin-top:11px;max-width:54ch}
+.vei blockquote{margin-top:14px;background:#fff;border:1px solid var(--kant);border-radius:4px 16px 16px 16px;
+  padding:19px 22px;font-size:18.5px;line-height:1.55;max-width:46ch}
+.vei ul{list-style:none;margin-top:13px;font-family:var(--sans);font-size:15px;color:var(--dempet)}
+.vei li{padding:6px 0 6px 22px;position:relative}
+.vei li::before{content:"";position:absolute;left:0;top:16px;width:11px;height:1.5px;background:var(--kobber)}
+.ansvar{margin-top:20px;border:2px solid var(--kobber);border-radius:6px;background:#fff;padding:30px 28px}
+.ansvar .to{display:grid;gap:30px}
+@media(min-width:780px){.ansvar .to{grid-template-columns:1fr 1fr;gap:48px}}
+.ansvar h3{font-size:20px}
+.ansvar ul{list-style:none;margin-top:13px;font-family:var(--sans);font-size:15px;color:var(--dempet)}
+.ansvar li{padding:6px 0 6px 22px;position:relative}
+.ansvar li::before{content:"";position:absolute;left:0;top:16px;width:11px;height:1.5px;background:var(--kobber)}
+.ansvar .bunnlinje{margin-top:22px;padding-top:18px;border-top:1px solid var(--kant-s);
+  font-family:var(--sans);font-size:14.5px;color:var(--dempet);max-width:86ch}
+.passer{display:grid;gap:40px;margin-top:0}
+@media(min-width:860px){.passer{grid-template-columns:1fr 1fr;gap:60px}}
+.passer h2{font-size:27px}
+.passer p{color:var(--dempet);margin-top:15px;max-width:56ch}
+.passer ul{list-style:none;margin-top:15px;font-family:var(--sans);font-size:15px;color:var(--dempet)}
+.passer li{padding:6px 0 6px 22px;position:relative}
+.passer li::before{content:"";position:absolute;left:0;top:16px;width:11px;height:1.5px;background:var(--kobber)}
+.passer-del{border-top:1px solid var(--kant)}
+
+/* ---------- eksempelappen (Klarvik, egne farger) ---------- */
+.telefon{width:100%;max-width:396px;margin:0 auto;background:#102A26;border-radius:34px;padding:11px;
+  box-shadow:0 22px 48px -26px rgba(16,42,38,.6);scroll-margin-top:84px}
+.app{background:#102A26;color:#102A26;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;
+  min-height:610px;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.app *{letter-spacing:normal;-webkit-tap-highlight-color:rgba(27,107,85,.14)}
+.app-varsel{background:#102A26;color:#fff;font-size:12.5px;font-weight:600;text-align:center;padding:7px 12px 9px}
+.app-topp,.app-midt{background:#fff}
+.app-topp{display:flex;align-items:center;gap:10px;padding:15px 18px;border-bottom:1px solid #DCE6E1;font-weight:750;font-size:17px}
+.app-topp .drape{width:21px;height:21px;border-radius:50% 50% 50% 4px;background:linear-gradient(145deg,#2E9E7E,#1C4A40);transform:rotate(-45deg);flex:none}
+.app-topp .hvor{margin-left:auto;font-size:13px;font-weight:500;color:#55665F}
+.app-midt{padding:20px 18px 22px;flex:1;display:flex;flex-direction:column}
+.app h4{font:750 21px/1.25 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.app h4:focus{outline:none}
+.app .hjelp{color:#55665F;font-size:15px;margin-top:6px}
+.app .valg{display:grid;gap:10px;margin-top:18px}
+.app .bygg{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;width:100%;
+  border:1px solid #C4D3CC;border-radius:12px;padding:15px 16px;min-height:64px}
+.app .bygg b{display:block;font-weight:680}
+.app .bygg small{color:#55665F;font-size:14px}
+.app .bygg::after{content:"";margin-left:auto;width:9px;height:9px;flex:none;border-right:2px solid #1B6B55;border-top:2px solid #1B6B55;transform:rotate(45deg)}
+.app .bygg:hover{background:#E7F2EE}
+.app .rom{display:flex;align-items:center;gap:13px;border:1px solid #DCE6E1;border-radius:12px;padding:11px 15px;min-height:50px;cursor:pointer}
+.app .rom:has(input:checked){background:#E7F2EE;border-color:#8FC4B3}
+.app .rom input{width:22px;height:22px;accent-color:#1B6B55;flex:none;margin:0}
+.app .rom:has(input:focus-visible),.app .bygg:focus-visible,.app .kn:focus-visible,.app textarea:focus-visible,.app .tilbake:focus-visible{outline:3px solid #1B6B55;outline-offset:2px}
+.app .fram{height:7px;border-radius:4px;background:#DCE6E1;margin-top:14px;overflow:hidden}
+.app .fram i{display:block;height:100%;width:0;background:#2E9E7E;border-radius:4px;transition:width .18s}
+.app .teller{font-size:14px;color:#55665F;margin-top:7px}
+.app label.tekst{display:block;font-weight:650;margin-top:18px}
+.app textarea{display:block;width:100%;margin-top:8px;border:1px solid #8A9A93;border-radius:12px;padding:12px 14px;
+  font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#102A26;background:#fff;min-height:132px;resize:vertical}
+.app .antall{font-size:13px;color:#55665F;text-align:right;margin-top:5px}
+.app .feil{color:#9B2C17;font-size:15px;font-weight:600;margin-top:10px}
+.app .feil:empty{display:none}
+.app .rapport{margin-top:16px;border:1px solid #C4D3CC;border-radius:12px;padding:15px 16px;background:#F6FAF8;
+  white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
+.app .under-knapp{font-size:14px;color:#55665F;margin-top:11px;text-align:center;min-height:1.5em}
+.app .nederst{margin-top:auto;padding-top:20px}
+.app .kn{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;text-align:center;background:#1B6B55;color:#fff;
+  font-weight:650;border-radius:12px;padding:14px 16px;min-height:50px}
+.app .kn:hover{background:#14513F}
+.app .kn.lys{background:#fff;color:#102A26;border:1px solid #C4D3CC;margin-top:10px}
+.app .kn.lys:hover{background:#E7F2EE}
+.app .tilbake{all:unset;cursor:pointer;color:#1B6B55;font-size:15px;font-weight:600;padding:8px 0;margin:-8px 0 6px;align-self:flex-start}
+.app noscript p{margin-top:16px}
+</style><link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body>
+
+<header class="topp"><div class="inn">
+  <div class="merkeblokk">
+    <a class="logo" href="./">Ravn<span>on</span></a>
+    <span class="undermerke">Apper til fast pris</span>
+  </div>
+  <nav>
+    <a href="#slik">Slik foregår det</a>
+    <a href="#eksempel">Eksempel</a>
+    <a href="#pris">Pris</a>
+    <a class="nav-knapp" href="mailto:hossam@ravnon.no?subject=Id%C3%A9%20til%20en%20app&amp;body=Hei%20Hossam%2C%0D%0A%0D%0ADette%20skal%20appen%20gj%C3%B8re%3A%0D%0A%0D%0A%0D%0ADe%20som%20skal%20bruke%20den%3A%0D%0A%0D%0A%0D%0ASlik%20gj%C3%B8r%20vi%20det%20i%20dag%3A%0D%0A%0D%0A%0D%0A">Beskriv appen</a>
+  </nav>
+</div></header>
+
+<main>
+<section class="helt smal"><div class="inn"><div class="rad">
+  <div>
+    <h1>Har dere en idé til en app?</h1>
+    <p class="ingress">Fortell med egne ord hva appen skal gjøre. Jeg bygger den og viser den til dere.
+    Når dere har prøvd og godkjent den, får dere kildekoden.</p>
+    <div class="knapper">
+      <a class="knapp" href="mailto:hossam@ravnon.no?subject=Id%C3%A9%20til%20en%20app&amp;body=Hei%20Hossam%2C%0D%0A%0D%0ADette%20skal%20appen%20gj%C3%B8re%3A%0D%0A%0D%0A%0D%0ADe%20som%20skal%20bruke%20den%3A%0D%0A%0D%0A%0D%0ASlik%20gj%C3%B8r%20vi%20det%20i%20dag%3A%0D%0A%0D%0A%0D%0A">Beskriv appen</a>
+      <a class="knapp sek" href="#eksempel">Prøv et eksempel</a>
+    </div>
+    <p class="under">Det koster ikke noe å spørre · Svar innen én virkedag · Fast pris, avtalt skriftlig</p>
+  </div>
+</div></div></section>
+
+<section id="slik" style="padding-top:20px"><div class="inn">
+  <h2>Slik foregår det</h2>
+  <ol class="steg">
+    <li><span class="nr" aria-hidden="true">1</span><div><h3>Dere beskriver appen</h3>
+      <p>Hva skal den gjøre, hvem skal bruke den, og hvordan gjør dere det i dag? Noen linjer holder.</p></div></li>
+    <li><span class="nr" aria-hidden="true">2</span><div><h3>Vi lager en skriftlig avtale</h3>
+      <p>Jeg skriver én side om hva appen skal gjøre, og hva som ikke er med. Den blir en del av avtalen,
+      sammen med fast pris, leveringstid og når dere betaler. Jeg begynner når dere har sagt ja.</p></div></li>
+    <li><span class="nr" aria-hidden="true">3</span><div><h3>Jeg bygger den</h3>
+      <p>Jeg bruker bare testdata mens jeg bygger. Ikke send meg kundelister eller andre ekte opplysninger.</p></div></li>
+    <li><span class="nr" aria-hidden="true">4</span><div><h3>Dere prøver og godkjenner</h3>
+      <p>Dere får prøve appen selv. Er noe feil eller annerledes enn vi avtalte, retter jeg det før dere
+      overtar koden. Det koster ikke ekstra.</p></div></li>
+    <li><span class="nr" aria-hidden="true">5</span><div><h3>Dere betaler og får kildekoden</h3>
+      <p>Med koden følger en kort veiledning. Fra da av er appen deres ansvar.</p></div></li>
+  </ol>
+</div></section>
+
+<section id="eksempel" class="eksempel"><div class="inn">
+  <div class="merk">Eksempel</div>
+  <h2>Fra noen linjer tekst til en app dere kan prøve</h2>
+  <div class="to">
+    <div class="vei">
+      <h3>Dette skrev kunden</h3>
+      <blockquote>«Vi fører på papir hvilke rom som er vasket, og kunden spør stadig om det er gjort.»</blockquote>
+      <h3>Dette ble vi enige om</h3>
+      <ul>
+        <li>Renholderen velger bygg og krysser av rommene</li>
+        <li>Er det noe kunden bør vite, skrives det som et avvik</li>
+        <li>Appen lager en ferdig tekst som kan sendes til kunden</li>
+        <li>Ikke med: innlogging, bilder og arkiv over gamle vaskerunder</li>
+      </ul>
+      <h3>Og dette ble appen</h3>
+      <p>Prøv den her på siden. Velg et bygg, kryss av noen rom og skriv et avvik.</p>
+      <p>Klarvik Renhold finnes ikke. Jeg har funnet på både bedriften, bygningene og meldingen for å vise
+      hvordan det kan foregå. Appen kjører bare i nettleseren deres. Ingenting blir sendt eller lagret, og det
+      dere skriver er borte når dere lukker siden.</p>
+    </div>
+    <div class="telefon" id="telefon">
+      <div class="app" role="group" aria-label="Eksempelapp for Klarvik Renhold, en oppdiktet bedrift">
+        <div class="app-varsel">Eksempel · oppdiktet bedrift · ingenting sendes</div>
+        <div class="app-topp"><span class="drape"></span>Klarvik Renhold<span class="hvor" id="app-hvor"></span></div>
+        <div class="app-midt" id="app-midt"><noscript><p>Eksempelet trenger JavaScript for å virke.</p></noscript></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="pris"><div class="inn">
+  <div class="merk">Pris</div>
+  <h2>Hva det koster</h2>
+  <p class="brod">Prisen gjelder bygging av appen og kildekoden. Utgivelse og drift er ikke med. Det ordner
+  dere selv.</p>
+  <p class="brod">Apper til disse prisene åpnes i nettleseren på mobil og PC, og kan legges på hjemskjermen. Skal
+  appen ligge i App Store eller Google Play, må koden lages for det fra starten. Si fra når dere beskriver den, så
+  får dere en egen fast pris før dere bestemmer dere.</p>
+  <div class="pakker">
+    <div class="pakke">
+      <h3>Enkel app</h3>
+      <div class="belop">12 900 kr <small>fast pris</small></div>
+      <ul>
+        <li>Én oppgave, for eksempel en sjekkliste, et skjema eller en kalkulator</li>
+        <li>Inntil fire skjermbilder</li>
+        <li>Uten innlogging</li>
+        <li>Resultatet kan kopieres eller skrives ut</li>
+      </ul>
+      <div class="skille">Eksempelet over er en app på denne størrelsen.</div>
+    </div>
+    <div class="pakke">
+      <h3>App med flere deler</h3>
+      <div class="belop">19 900 kr <small>fast pris</small></div>
+      <ul>
+        <li>Inntil tre oppgaver som henger sammen, for eksempel sjekkliste, avvik og oversikt</li>
+        <li>Inntil åtte skjermbilder</li>
+        <li>Uten innlogging</li>
+        <li>Husker det dere har lagt inn, og kan hente det ut som en fil</li>
+      </ul>
+      <div class="skille">Opplysningene ligger på den ene telefonen eller PC-en, og deles ikke med andre.</div>
+    </div>
+    <div class="pakke">
+      <h3>App med innlogging</h3>
+      <div class="belop"><small>fra</small> 34 900 kr</div>
+      <ul>
+        <li>Flere ser og endrer de samme opplysningene, for eksempel en enkel booking</li>
+        <li>Innlogging med inntil to roller, som ansatt og leder</li>
+        <li>Inntil ti skjermbilder</li>
+        <li>Lagrer i en database som dere eier og betaler for</li>
+      </ul>
+      <div class="skille">«Fra» fordi omfanget varierer mest her. I avtalen står det én fast pris.</div>
+    </div>
+  </div>
+
+  <div class="ansvar">
+    <div class="to">
+      <div>
+        <h3>Dette får dere av meg</h3>
+        <ul>
+          <li>Kildekoden til appen. Dere kan bruke den, endre den og la andre bygge videre på den</li>
+          <li>En kort veiledning: hvordan koden er bygd opp, hvordan appen startes, og hva som trengs for å legge den ut</li>
+          <li>Feil mot det vi har avtalt, rettet før dere overtar koden</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Dette har dere selv ansvar for</h3>
+        <ul>
+          <li>Utgivelse i App Store og Google Play</li>
+          <li>Utviklerkontoer hos Apple og Google</li>
+          <li>Hosting, altså stedet appen ligger på nett</li>
+          <li>Drift og vedlikehold etter at dere har overtatt</li>
+          <li>Kostnadene ved alt dette</li>
+        </ul>
+      </div>
+    </div>
+    <p class="bunnlinje">Apple tar 99 dollar i året for en utviklerkonto, og Google tar 25 dollar én gang. Hva hosting
+    koster, kommer an på appen. Har dere ingen som kan ta seg av dette, si det før vi avtaler noe, så ser vi om en app
+    er riktig for dere.</p>
+  </div>
+
+  <p class="forbehold">Prisene er satt etter en gjennomgang av prissidene til ti
+  norske leverandører 23. desember 2026. Jeg har lagt meg lavt fordi jeg ikke har appkunder å vise til ennå, og fordi
+  utgivelse og drift ikke er med.</p>
+</div></section>
+
+<section class="passer-del"><div class="inn"><div class="passer">
+  <div>
+    <h2>Kanskje dere heller trenger en nettside</h2>
+    <p>Vil dere vise hvem dere er, hva dere gjør og hvordan kunden får tak i dere, holder det med en vanlig nettside.
+    Den koster mindre og er enklere å holde i gang.</p>
+    <p>En app passer når noen skal gjøre noe i den, som å krysse av, registrere eller regne ut.</p>
+    <p><a href="nettsider.html">Se hva en nettside koster</a></p>
+  </div>
+  <div>
+    <h2>Dette sier jeg nei til nå</h2>
+    <ul>
+      <li>Apper med helseopplysninger</li>
+      <li>Betaling i appen</li>
+      <li>Innlogging med BankID</li>
+      <li>Store mengder personopplysninger</li>
+      <li>Apper bedriften ikke klarer seg uten</li>
+    </ul>
+    <p>Går noe galt der, kan det få store følger for dere eller kundene deres. Da bør dere bruke noen med mer erfaring enn meg.</p>
+  </div>
+</div></div></section>
+
+<section class="hvem" style="padding-top:0"><div class="inn"><div class="rad">
+  <div>
+    <h2>Hvem bygger appen?</h2>
+    <p>Det gjør jeg, <strong>Hossam Alzohbi</strong>. Jeg går tredje året på bachelor i cybersikkerhet ved Høyskolen
+    Kristiania i Oslo.</p>
+    <p>Jeg har ikke laget apper for kunder før. Derfor får dere prøve og godkjenne appen før dere overtar koden.</p>
+  </div>
+  <div class="aapen">
+    <h3>Jeg bruker AI når jeg bygger</h3>
+    <p>AI-verktøyet Claude Code skriver mye av koden. Jeg går gjennom den, så jeg vet hva den gjør, og tester
+    appen selv før dere får prøve den.</p>
+    <p>Det er en del av grunnen til at jeg kan holde disse prisene alene.</p>
+  </div>
+</div></div></section>
+</main>
+
+<section class="slutt"><div class="inn">
+  <h2>Hva skal appen gjøre?</h2>
+  <p>Skriv det slik dere ville forklart det til en kollega. Jeg svarer med spørsmål, eller med hva det vil koste.</p>
+  <div class="knapper">
+    <a class="knapp" href="mailto:hossam@ravnon.no?subject=Id%C3%A9%20til%20en%20app&amp;body=Hei%20Hossam%2C%0D%0A%0D%0ADette%20skal%20appen%20gj%C3%B8re%3A%0D%0A%0D%0A%0D%0ADe%20som%20skal%20bruke%20den%3A%0D%0A%0D%0A%0D%0ASlik%20gj%C3%B8r%20vi%20det%20i%20dag%3A%0D%0A%0D%0A%0D%0A">Beskriv appen</a>
+  </div>
+  <p class="kontakt"><a href="mailto:hossam@ravnon.no">hossam@ravnon.no</a> · <a href="tel:+4792502016">925 02 016</a> · Oslo</p>
+</div></section>
+
+<footer class="bunn"><div class="inn">
+  <div><a href="./" style="color:inherit;text-decoration:none">Ravnon</a> · Hossam Alzohbi · Oslo</div>
+  <div>Foretaket er ikke registrert ennå — det gjøres før første faktura</div>
+</div></footer>
+
+<script>
+/* Eksempelapp for Klarvik Renhold (oppdiktet). Kjører bare i nettleseren. Ingenting sendes eller lagres. */
+(function(){
+  var BYGG=[
+    {navn:"Kontorbygg Nord",info:"Kontor, 2. etasje",rom:["Resepsjon","Møterom 1","Møterom 2","Kjøkken","Toaletter","Åpent landskap"]},
+    {navn:"Oppgang B",info:"Trappevask, fire etasjer",rom:["Inngangsparti","Heis","1. og 2. etasje","3. og 4. etasje","Kjellergang"]},
+    {navn:"Kurssenteret",info:"Kurslokaler",rom:["Kursrom A","Kursrom B","Garderobe","Toaletter","Pauserom"]}
+  ];
+  var MAKS=500, midt=document.getElementById("app-midt"), hvor=document.getElementById("app-hvor"), s=ny();
+  function ny(){return {bygg:-1,ferdig:[],avvik:""};}
+  function el(t,k,x){var n=document.createElement(t); if(k) n.className=k; if(x!==undefined) n.textContent=x; return n;}
+  function knapp(tekst,klasse,gjor){var b=el("button",klasse,tekst); b.type="button"; b.addEventListener("click",gjor); return b;}
+  /* Fjerner usynlige tegn og ekstra luft, men lar æøå, emoji og linjeskift være. */
+  function rens(t){return t.replace(/[\u0000-\u0009\u000B-\u001F\u007F\u200B\u200E\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/g," ").replace(/ +/g," ").replace(/ *\n */g,"\n").replace(/\n{3,}/g,"\n\n").trim();}
+  function skjerm(nr,tittel,hjelp,tilbake,flytt){
+    midt.textContent=""; hvor.textContent=nr+" av 4";
+    if(tilbake) midt.appendChild(knapp("‹ Tilbake","tilbake",tilbake));
+    var h=el("h4","",tittel); h.tabIndex=-1; midt.appendChild(h);
+    if(hjelp) midt.appendChild(el("p","hjelp",hjelp));
+    if(flytt){ h.focus({preventScroll:true}); var t=document.getElementById("telefon"); if(t.getBoundingClientRect().top<0) t.scrollIntoView({block:"start"}); }
+  }
+  function velgBygg(flytt){
+    skjerm(1,"Hvor vasker du nå?","Velg bygget.",null,flytt);
+    var v=el("div","valg");
+    BYGG.forEach(function(b,i){
+      var k=knapp("","bygg",function(){ if(s.bygg!==i){ s=ny(); s.bygg=i; } kryss(true); });
+      var t=el("span"); t.appendChild(el("b","",b.navn)); t.appendChild(el("small","",b.info)); k.appendChild(t); v.appendChild(k);
+    });
+    midt.appendChild(v);
+  }
+  function kryss(flytt){
+    var b=BYGG[s.bygg]; skjerm(2,b.navn,"Kryss av rommene som er vasket.",function(){velgBygg(true);},flytt);
+    var fram=el("div","fram"), i=el("i"), teller=el("p","teller"); fram.appendChild(i); teller.setAttribute("role","status");
+    midt.appendChild(fram); midt.appendChild(teller);
+    function tell(){ i.style.width=(100*s.ferdig.length/b.rom.length)+"%"; teller.textContent=s.ferdig.length===b.rom.length?"Alle "+b.rom.length+" er vasket":s.ferdig.length+" av "+b.rom.length+" er vasket"; }
+    var v=el("div","valg");
+    b.rom.forEach(function(r){
+      var l=el("label","rom"), c=el("input"); c.type="checkbox"; c.autocomplete="off"; c.checked=s.ferdig.indexOf(r)>-1;
+      c.addEventListener("change",function(){ s.ferdig=b.rom.filter(function(x){return x===r?c.checked:s.ferdig.indexOf(x)>-1;}); tell(); });
+      l.appendChild(c); l.appendChild(el("span","",r)); v.appendChild(l);
+    });
+    midt.appendChild(v); tell();
+    var n=el("div","nederst"); n.appendChild(knapp("Videre","kn",function(){avvik(true);})); midt.appendChild(n);
+  }
+  function avvik(flytt){
+    var ingen=!s.ferdig.length;
+    skjerm(3,ingen?"Ingen rom er krysset av":"Er det noe kunden bør vite?",ingen?"Skriv kort hvorfor, så kunden skjønner hva som skjedde.":"For eksempel noe som er ødelagt, tomt eller låst. Er alt i orden, går du bare videre.",function(){kryss(true);},flytt);
+    var l=el("label","tekst","Avvik"), t=el("textarea"), a=el("p","antall"), f=el("p","feil");
+    l.htmlFor=t.id="app-avvik"; t.maxLength=MAKS; t.autocomplete="off"; t.value=s.avvik; t.placeholder="Såpen på toalettet er tom.";
+    f.id="app-feil"; f.setAttribute("role","alert"); t.setAttribute("aria-describedby","app-feil");
+    function tell(){ a.textContent=t.value.length+" av "+MAKS+" tegn"; }
+    t.addEventListener("input",function(){ s.avvik=t.value; f.textContent=""; t.removeAttribute("aria-invalid"); tell(); });
+    [l,t,a,f].forEach(function(x){midt.appendChild(x);}); tell();
+    var n=el("div","nederst"); n.appendChild(knapp("Lag oppsummering","kn",function(){
+      if(ingen&&!rens(s.avvik)){ f.textContent="Skriv hvorfor ingen rom er vasket, eller gå tilbake og kryss av."; t.setAttribute("aria-invalid","true"); t.focus(); return; }
+      rapport(true);
+    })); midt.appendChild(n);
+  }
+  function lagTekst(){
+    var b=BYGG[s.bygg], n=new Date(), igjen=b.rom.filter(function(r){return s.ferdig.indexOf(r)<0;}), a=rens(s.avvik), ut=[];
+    var kl=("0"+n.getHours()).slice(-2)+"."+("0"+n.getMinutes()).slice(-2);
+    var dag=n.toLocaleDateString("nb-NO",{weekday:"long",day:"numeric",month:"long"});
+    ut.push("Hei! Her er dagens renhold i "+b.navn+", "+dag+" kl. "+kl+".");
+    if(s.ferdig.length) ut.push("Vasket:\n"+s.ferdig.map(function(r){return "- "+r;}).join("\n"));
+    if(igjen.length) ut.push("Ikke vasket i dag:\n"+igjen.map(function(r){return "- "+r;}).join("\n"));
+    ut.push(a?"Avvik:\n"+a:"Ingen avvik.");
+    ut.push("Hilsen Klarvik Renhold"); return ut.join("\n\n");
+  }
+  function kopier(tekst){
+    function gammel(){ var t=el("textarea"); t.value=tekst; t.style.cssText="position:fixed;top:0;left:0;opacity:0"; document.body.appendChild(t); t.select(); var ok=false; try{ok=document.execCommand("copy");}catch(e){} t.remove(); return ok?Promise.resolve():Promise.reject(); }
+    return navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(tekst).catch(gammel):gammel();
+  }
+  function rapport(flytt){
+    var tekst=lagTekst();
+    skjerm(4,"Klar til å sendes","Slik ser meldingen til kunden ut.",function(){avvik(true);},flytt);
+    midt.appendChild(el("div","rapport",tekst));
+    var n=el("div","nederst"), m=el("p","under-knapp","I dette eksempelet blir ingenting sendt."); m.setAttribute("role","status");
+    var k=knapp("Kopier teksten","kn",function(){
+      kopier(tekst).then(function(){m.textContent="Kopiert. Du kan lime den inn i en melding.";},function(){m.textContent="Nettleseren lot meg ikke kopiere. Marker teksten selv.";}).then(function(){k.focus({preventScroll:true});});
+    });
+    n.appendChild(k); n.appendChild(knapp("Start på nytt","kn lys",function(){ s=ny(); velgBygg(true); })); n.appendChild(m); midt.appendChild(n);
+  }
+  velgBygg(false);
+})();
+</script>
+</body></html>
