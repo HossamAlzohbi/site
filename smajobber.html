@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ravnon — småjobber til fast pris</title>
+<meta name="description" content="Tre småjobber til fast pris for små bedrifter i Oslo: småfiks på nettsiden 1 490 kr, bedriften på Google 2 490 kr og e-post på eget domene 2 990 kr. Dere får skriftlig hva jeg gjør og hva det koster før jeg begynner.">
+<style>
+:root{
+  --blekk:#14110F; --dempet:#564E47; --svak:#8A7E73;
+  --kant:#E6DED2; --kant-s:#D6CBBA; --flate:#F6F1E8; --papir:#FDFBF7;
+  --kobber:#A24B12; --kobber-m:#FBF0E4; --kobber-d:#7E390B;
+  --roed:#9B2C17; --gronn:#3F6B33;
+  --bredde:1080px;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --serif:ui-serif,Georgia,"Iowan Old Style","Times New Roman",serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--papir);color:var(--blekk);
+  font:17.5px/1.66 var(--serif);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.inn{max-width:var(--bredde);margin:0 auto;padding:0 28px}
+h1,h2,h3{font-family:var(--serif);letter-spacing:-.014em;line-height:1.16;font-weight:700}
+a{color:var(--kobber)}
+section{padding:82px 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ---------- topp ---------- */
+.topp{padding:18px 0;border-bottom:1px solid var(--kant);background:var(--papir);
+  position:sticky;top:0;z-index:20}
+.topp .inn{display:flex;justify-content:space-between;align-items:center;gap:18px}
+.logo{font-family:var(--sans);font-weight:680;font-size:19.5px;letter-spacing:-.015em;
+  text-decoration:none;color:var(--blekk)}
+.logo span{color:var(--kobber)}
+.topp nav{font-family:var(--sans);font-size:14.5px}
+.topp nav a{color:var(--dempet);text-decoration:none;margin-left:24px}
+.topp nav a:hover{color:var(--blekk)}
+.topp .nav-knapp{background:var(--blekk);color:var(--papir);padding:9px 16px;border-radius:3px;font-weight:560}
+.topp .nav-knapp:hover{background:var(--kobber);color:#fff}
+@media(max-width:760px){.topp nav a:not(.nav-knapp){display:none}.topp nav a{margin-left:0}}
+
+/* ---------- felles ---------- */
+.merk{font-family:var(--sans);font-size:11.5px;font-weight:680;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--kobber);margin-bottom:15px}
+.knapp{display:inline-block;background:var(--kobber);color:#fff;text-decoration:none;
+  font-family:var(--sans);padding:14px 26px;border-radius:3px;font-weight:580;font-size:15.5px}
+.knapp:hover{background:var(--kobber-d)}
+.knapp.sek{background:transparent;color:var(--blekk);border:1px solid var(--kant-s)}
+.knapp.sek:hover{background:var(--flate);border-color:var(--blekk)}
+.knapper{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+
+/* ---------- helt ---------- */
+.helt{padding:84px 0 76px}
+.helt .rad{display:grid;gap:52px;align-items:center}
+@media(min-width:900px){.helt .rad{grid-template-columns:1.08fr .92fr;gap:64px}}
+.helt h1{font-size:clamp(35px,4.9vw,53px);max-width:16ch}
+.helt .ingress{font-size:19.5px;color:var(--dempet);max-width:50ch;margin-top:24px}
+.helt .under{font-family:var(--sans);font-size:13.5px;color:var(--svak);margin-top:20px}
+
+/* eksempelkort */
+.prove{background:#fff;border:1px solid var(--kant);border-radius:6px;overflow:hidden;
+  box-shadow:0 1px 2px rgba(20,17,15,.04),0 12px 28px -14px rgba(20,17,15,.16)}
+.prove .pt{display:flex;justify-content:space-between;align-items:center;gap:14px;
+  padding:15px 20px;border-bottom:1px solid var(--kant);background:var(--flate)}
+.prove .pt .nav{font-family:var(--sans);font-size:14.5px;font-weight:620}
+.prove .pt .ex{font-family:var(--sans);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--svak)}
+.kar{display:flex;align-items:center;gap:16px;padding:22px 20px;border-bottom:1px solid var(--kant)}
+.kar .bok{width:54px;height:54px;flex:none;border-radius:5px;background:var(--roed);color:#fff;
+  font-family:var(--sans);font-weight:720;font-size:28px;display:flex;align-items:center;justify-content:center}
+.kar .tx{font-family:var(--sans);font-size:14px;color:var(--dempet);line-height:1.5}
+.kar .tx b{display:block;color:var(--blekk);font-size:15.5px;margin-bottom:3px}
+.funn{list-style:none;font-family:var(--sans);font-size:14px}
+.funn li{display:flex;gap:11px;padding:12px 20px;border-bottom:1px solid var(--kant);align-items:flex-start}
+.funn li:last-child{border-bottom:0}
+.pil{width:16px;height:16px;flex:none;margin-top:3px}
+.funn .t{color:var(--blekk)}
+.funn .d{color:var(--svak);font-size:13px;display:block;margin-top:2px}
+
+/* ---------- tall ---------- */
+.tall{background:var(--flate);border-top:1px solid var(--kant);border-bottom:1px solid var(--kant)}
+.tall .rutenett{display:grid;gap:34px;margin-top:34px}
+@media(min-width:720px){.tall .rutenett{grid-template-columns:repeat(3,1fr);gap:44px}}
+.tall .n{font-size:clamp(42px,6vw,58px);font-weight:700;line-height:1;color:var(--kobber);
+  letter-spacing:-.03em}
+.tall .e{font-family:var(--sans);font-size:14.5px;color:var(--dempet);margin-top:12px;max-width:30ch}
+.tall .kilde{font-family:var(--sans);font-size:13px;color:var(--svak);margin-top:34px;
+  padding-top:22px;border-top:1px solid var(--kant-s)}
+
+/* ---------- tjenester ---------- */
+.tjenester .rutenett{display:grid;gap:20px;margin-top:34px}
+@media(min-width:820px){.tjenester .rutenett{grid-template-columns:1.25fr .75fr}}
+.kort{display:block;text-decoration:none;color:inherit;background:#fff;
+  border:1px solid var(--kant);border-radius:6px;padding:32px}
+a.kort:hover{border-color:var(--kobber);box-shadow:0 10px 26px -16px rgba(20,17,15,.26)}
+.kort .status{font-family:var(--sans);font-size:11.5px;font-weight:680;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--gronn);display:flex;align-items:center;gap:7px;margin-bottom:16px}
+.kort .prikk{width:7px;height:7px;border-radius:50%;background:var(--gronn)}
+.kort h3{font-size:24px;max-width:22ch}
+.kort p{color:var(--dempet);margin-top:13px;font-size:16.5px}
+.kort .liste{list-style:none;font-family:var(--sans);font-size:14.5px;color:var(--dempet);margin-top:20px}
+.kort .liste li{padding:7px 0 7px 22px;position:relative}
+.kort .liste li::before{content:"";position:absolute;left:0;top:14px;width:11px;height:1.5px;
+  background:var(--kobber)}
+.kort .gaa{font-family:var(--sans);color:var(--kobber);font-weight:580;margin-top:24px;
+  display:inline-block;font-size:15px}
+.kort.kommer{background:transparent;border-style:dashed;border-color:var(--kant-s)}
+.kort.kommer .status{color:var(--svak)}
+.kort.kommer .prikk{background:var(--svak)}
+.kort.kommer h3{color:var(--dempet);font-size:21px}
+
+/* ---------- metode ---------- */
+.metode{background:var(--blekk);color:var(--papir);padding:92px 0}
+.metode .merk{color:#C98A52}
+.metode h2{color:#fff;max-width:18ch}
+.metode .punkter{display:grid;gap:2px;margin-top:40px;background:#2A2522;border:1px solid #2A2522}
+@media(min-width:760px){.metode .punkter{grid-template-columns:1fr 1fr}}
+.metode .p{background:var(--blekk);padding:30px}
+.metode .num{font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.1em;
+  color:#C98A52;margin-bottom:12px}
+.metode h3{font-size:19px;color:#fff}
+.metode p{color:#B8ADA3;margin-top:10px;font-size:16px}
+
+/* ---------- hvem ---------- */
+.hvem .rad{display:grid;gap:44px}
+@media(min-width:860px){.hvem .rad{grid-template-columns:.9fr 1.1fr;gap:60px}}
+.hvem p{color:var(--dempet);margin-top:16px;max-width:56ch}
+.hvem p strong{color:var(--blekk);font-weight:700}
+.aapen{background:var(--kobber-m);border-left:3px solid var(--kobber);padding:26px 28px;border-radius:0 5px 5px 0}
+.aapen h3{font-size:18px}
+.aapen p{margin-top:11px;font-size:16px}
+
+/* ---------- slutt ---------- */
+.slutt{background:var(--flate);border-top:1px solid var(--kant);text-align:center}
+.slutt h2{font-size:clamp(28px,3.6vw,38px);max-width:20ch;margin:0 auto}
+.slutt p{margin:18px auto 0;color:var(--dempet);max-width:50ch}
+.slutt .knapper{justify-content:center}
+.slutt .kontakt{font-family:var(--sans);margin-top:26px;font-size:14.5px;color:var(--svak)}
+.kontakt a,.under a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.bunn{padding:30px 0;font-family:var(--sans);font-size:13.5px;color:var(--svak);
+  border-top:1px solid var(--kant)}
+.bunn .inn{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+/* ---------- egne klasser for denne siden ---------- */
+.undermerke{font-family:var(--sans);font-size:13.5px;color:var(--svak);white-space:nowrap}
+.merkeblokk{display:flex;align-items:baseline;gap:13px;min-width:0}
+@media(max-width:860px){.undermerke{display:none}}
+.helt.smal .rad{display:block}
+.helt.smal h1{max-width:21ch}
+.helt.smal .ingress{max-width:62ch;font-size:20px}
+.brod{max-width:62ch;margin-top:20px;color:var(--dempet)}
+.brod p+p{margin-top:16px}
+.boks{margin-top:34px;background:var(--kobber-m);border-left:3px solid var(--kobber);
+  padding:26px 28px;border-radius:0 5px 5px 0;max-width:62ch}
+.boks .etikett{font-family:var(--sans);font-size:11.5px;font-weight:680;letter-spacing:.11em;
+  text-transform:uppercase;color:var(--kobber)}
+.boks p{margin-top:11px;font-size:16.5px}
+.maal .rute{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-top:36px}
+.maal .boksrute{background:#fff;border:1px solid var(--kant);border-radius:6px;padding:24px}
+.maal .stor{font-size:40px;font-weight:700;letter-spacing:-.03em;line-height:1;color:var(--kobber);
+  font-family:var(--serif)}
+.maal .tekst{font-family:var(--sans);margin-top:10px;font-size:14.5px;color:var(--dempet)}
+.feiltabell{width:100%;border-collapse:collapse;margin-top:36px;font-family:var(--sans);font-size:15px}
+.feiltabell th{text-align:left;font-weight:680;font-size:12px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--svak);padding:0 0 11px;border-bottom:1px solid var(--kant-s)}
+.feiltabell td{padding:13px 0;border-bottom:1px solid var(--kant);color:var(--dempet)}
+.feiltabell td:first-child{color:var(--blekk)}
+.feiltabell td:last-child,.feiltabell th:last-child{text-align:right;white-space:nowrap}
+.forbehold{font-family:var(--sans);font-size:13.5px;color:var(--svak);margin-top:30px;
+  padding-top:22px;border-top:1px solid var(--kant-s);max-width:70ch}
+.pakker{display:grid;grid-template-columns:repeat(auto-fit,minmax(272px,1fr));gap:20px;margin-top:36px}
+.pakke{background:#fff;border:1px solid var(--kant);border-radius:6px;padding:30px 28px;
+  display:flex;flex-direction:column}
+.pakke.frem{border-color:var(--kobber);background:var(--kobber-m)}
+.pakke h3{font-size:20px}
+.pakke .belop{font-family:var(--serif);font-size:29px;font-weight:700;letter-spacing:-.025em;margin-top:13px}
+.pakke .belop small{font-family:var(--sans);font-size:14px;font-weight:400;color:var(--dempet);letter-spacing:0}
+.pakke .belop2{font-family:var(--serif);font-size:23px;font-weight:700;letter-spacing:-.02em;margin-top:7px}
+.pakke .belop2 small{font-family:var(--sans);font-size:13.5px;font-weight:400;color:var(--dempet);letter-spacing:0}
+.pakke .skille{margin-top:16px;padding-top:15px;border-top:1px solid var(--kant-s);font-family:var(--sans);font-size:13.5px;color:var(--svak)}
+.pakke ul{list-style:none;margin-top:19px;font-family:var(--sans);font-size:14.5px;
+  color:var(--dempet);flex:1}
+.pakke li{padding:7px 0 7px 22px;position:relative}
+.pakke li::before{content:"";position:absolute;left:0;top:14px;width:11px;height:1.5px;background:var(--kobber)}
+.eier{margin-top:34px;max-width:62ch}
+.eier h3{font-size:19px}
+.eier p{color:var(--dempet);margin-top:12px;font-size:16.5px}
+/* ---------- før og etter ---------- */
+.eks{margin-top:44px}
+.eks+.eks{margin-top:54px;padding-top:48px;border-top:1px solid var(--kant)}
+.eks h3{font-size:21px;max-width:30ch}
+.eks .hva{font-family:var(--sans);font-size:11.5px;font-weight:680;letter-spacing:.11em;
+  text-transform:uppercase;color:var(--kobber);margin-bottom:10px}
+.par{display:grid;gap:18px;margin-top:24px}
+@media(min-width:740px){.par{grid-template-columns:1fr 1fr;gap:24px}}
+.side{min-width:0}
+.sidetopp{display:flex;justify-content:space-between;align-items:baseline;gap:10px;
+  font-family:var(--sans);font-size:12px;font-weight:680;letter-spacing:.09em;
+  text-transform:uppercase;margin-bottom:11px}
+.sidetopp .f{color:var(--roed)}
+.sidetopp .e{color:var(--gronn)}
+.sidetopp .dikt{font-weight:400;letter-spacing:.05em;color:var(--svak);font-size:10.5px;text-align:right}
+.ramme{background:var(--flate);border:1px solid var(--kant);border-radius:6px;
+  padding:20px 16px;display:flex;justify-content:center}
+.eks .merknad{font-family:var(--sans);font-size:14.5px;color:var(--dempet);margin-top:20px;max-width:64ch}
+/* liten mobilskjerm */
+.mob{width:100%;max-width:230px;background:#fff;border:1px solid var(--kant-s);border-radius:14px;
+  overflow:hidden;box-shadow:0 10px 24px -16px rgba(20,17,15,.3);font-family:var(--sans)}
+.mob .strek{height:5px;width:44px;background:var(--kant-s);border-radius:3px;margin:9px auto 0}
+.mob .mi{padding:12px 15px 18px}
+.mob .navn{font-family:var(--serif);font-size:17px;font-weight:700;line-height:1.2}
+.mob .u{font-size:11.5px;color:var(--svak);margin-top:4px}
+.mob .felt{font-size:13px;color:var(--dempet);margin-top:14px;line-height:1.55;overflow-wrap:anywhere}
+.mob .felt b{color:var(--blekk);font-weight:600}
+.mob .ring{display:block;text-align:center;background:var(--kobber);color:#fff;text-decoration:none;
+  border-radius:4px;padding:11px;font-weight:600;font-size:14px;margin-top:15px}
+/* bedriftsprofil */
+.prof{width:100%;max-width:300px;background:#fff;border:1px solid var(--kant-s);border-radius:7px;
+  overflow:hidden;font-family:var(--sans)}
+.prof .ph{padding:14px 16px;display:flex;gap:11px;align-items:center}
+.prof .ini{width:36px;height:36px;border-radius:50%;background:var(--flate);color:var(--dempet);
+  display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;flex:none}
+.prof .pn{font-size:14.5px;font-weight:620;line-height:1.3}
+.prof .pk{font-size:11.5px;color:var(--svak);margin-top:2px}
+.prof .rk{display:flex;gap:10px;padding:9px 16px;border-top:1px solid var(--kant);
+  align-items:flex-start;font-size:13px}
+.prof .rk dt{color:var(--svak);flex:0 0 68px}
+.prof .rk dd{color:var(--blekk);min-width:0;overflow-wrap:anywhere}
+.prof .tom{color:var(--roed)}
+/* innboks */
+.innb{width:100%;max-width:324px;background:#fff;border:1px solid var(--kant-s);border-radius:7px;
+  overflow:hidden;font-family:var(--sans)}
+.innb .it{padding:9px 15px;border-bottom:1px solid var(--kant);font-size:11px;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--svak);background:var(--flate)}
+.innb .mld{padding:14px 15px}
+.innb .avs{display:flex;gap:10px;align-items:center}
+.innb .av{width:30px;height:30px;border-radius:50%;flex:none;display:flex;align-items:center;
+  justify-content:center;font-weight:700;font-size:13px;color:#fff;background:var(--svak)}
+.innb .av.ekte{background:var(--kobber)}
+.innb .avn{font-size:13.5px;font-weight:620;line-height:1.3}
+.innb .ava{font-size:12px;color:var(--svak);overflow-wrap:anywhere;margin-top:1px}
+.innb .emne{font-size:14px;font-weight:600;margin-top:13px}
+.innb .utdrag{font-size:12.5px;color:var(--svak);margin-top:4px;line-height:1.5}
+/* hva passer for dere */
+.passer{margin-top:30px;max-width:74ch;font-family:var(--sans)}
+.passer .p{display:grid;gap:5px;padding:15px 0;border-bottom:1px solid var(--kant)}
+@media(min-width:680px){.passer .p{grid-template-columns:1fr 1.3fr;gap:26px;align-items:baseline}}
+.passer .p:first-child{border-top:1px solid var(--kant-s)}
+.passer .vil{font-size:15.5px;color:var(--blekk);font-weight:600}
+.passer .da{font-size:15px;color:var(--dempet)}
+.passer .da b{color:var(--blekk);font-weight:600}
+</style>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body>
+
+<header class="topp"><div class="inn">
+  <div class="merkeblokk">
+    <a class="logo" href="./">Ravn<span>on</span></a>
+    <span class="undermerke">Småjobber til fast pris</span>
+  </div>
+  <nav>
+    <a href="epostsikkerhet.html">E-postsikkerhet</a>
+    <a href="nettsider.html">Nettsider</a>
+    <a class="nav-knapp" href="mailto:hossam@ravnon.no?subject=Sm%C3%A5jobb">Skriv til meg</a>
+  </nav>
+</div></header>
+
+<section class="helt smal"><div class="inn"><div class="rad">
+  <div>
+    <h1>Småting dere har utsatt, til fast pris</h1>
+    <p class="ingress">Et telefonnummer som ikke kan trykkes på. Feil åpningstider på Google. En ny
+    bedrift som fortsatt sender tilbud fra Gmail. Det tar ikke lang tid å ordne, men noen må gjøre det.</p>
+  </div>
+</div></div></section>
+
+<section id="pris"><div class="inn">
+  <h2>Tre jobber jeg tar nå</h2>
+  <div class="pakker">
+    <div class="pakke">
+      <h3>Småfiks på nettsiden</h3>
+      <div class="belop">1 490 kr <small>inntil to timer</small></div>
+      <ul>
+        <li>Telefon og e-post som kan trykkes på</li>
+        <li>Priser, tekst, bilder og åpningstider</li>
+        <li>Sidetittel og beskrivelse i Google-søk</li>
+        <li>Lenker og skjemaer som ikke virker</li>
+      </ul>
+      <div class="skille">Send meg adressen først. Er jobben større enn to timer, eller kan siden ikke
+      rettes på en god måte, sier jeg det før dere betaler noe.</div>
+    </div>
+    <div class="pakke">
+      <h3>Bedriften på Google</h3>
+      <div class="belop">2 490 kr <small>én gang</small></div>
+      <ul>
+        <li>Ny bedriftsprofil, eller opprydding i den dere har</li>
+        <li>Riktig kategori, tjenester og område</li>
+        <li>Åpningstider, telefon, nettside og bilder dere sender meg</li>
+        <li>En kort oppskrift på hvordan dere ber kunder om omtaler</li>
+      </ul>
+      <div class="skille">Selve profilen er gratis hos Google. Dere betaler for arbeidet mitt. Dere står som
+      eier, og Google må bekrefte bedriften før profilen vises.</div>
+    </div>
+    <div class="pakke">
+      <h3>E-post på eget domene</h3>
+      <div class="belop">2 990 kr <small>inntil fem brukere</small></div>
+      <ul>
+        <li>post@bedriften.no i stedet for Gmail</li>
+        <li>Microsoft 365, Google Workspace eller Domeneshop</li>
+        <li>SPF, DKIM og DMARC satt opp fra starten</li>
+        <li>Hjelp til å få det inn på mobil og PC</li>
+      </ul>
+      <div class="skille">For nye domener eller domener uten e-post i dag. Abonnementet betaler dere rett til
+      leverandøren. Flytting av gammel e-post er ikke med.</div>
+    </div>
+  </div>
+</div></section>
+
+<section class="eksempler"><div class="inn">
+  <h2>Slik ser det ut før og etter</h2>
+  <p class="brod">Ett eksempel på hver jobb, så dere ser hva dere får uten å kunne noe teknisk.
+  Bedriftene er oppdiktet, de samme som jeg bruker på demosidene, og skjermbildene er tegnet for hånd.</p>
+
+  <div class="eks">
+    <div class="hva">Småfiks på nettsiden</div>
+    <h3>Nummeret står der, men kunden må taste det selv</h3>
+    <div class="par">
+      <div class="side">
+        <div class="sidetopp"><span class="f">Før</span><span class="dikt">Oppdiktet bedrift</span></div>
+        <div class="ramme">
+          <div class="mob">
+            <div class="strek"></div>
+            <div class="mi">
+              <div class="navn">Lerke Salong</div>
+              <div class="u">Frisør · Grünerløkka</div>
+              <div class="felt">Timebestilling på telefon<br><b>22 12 34 56</b></div>
+              <div class="felt">Man–fre 10–18, lør 10–15</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="side">
+        <div class="sidetopp"><span class="e">Etter</span><span class="dikt">Oppdiktet bedrift</span></div>
+        <div class="ramme">
+          <div class="mob">
+            <div class="strek"></div>
+            <div class="mi">
+              <div class="navn">Lerke Salong</div>
+              <div class="u">Frisør · Grünerløkka</div>
+              <div class="felt">Timebestilling på telefon</div>
+              <span class="ring">Ring oss · 22 12 34 56</span>
+              <div class="felt">Man–fre 10–18, lør 10–15</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="merknad">Jeg gjorde nummeret om til en knapp som ringer. Da slipper kunden å huske åtte
+    siffer og bytte app, og mange gir opp akkurat der.</p>
+  </div>
+
+  <div class="eks">
+    <div class="hva">Bedriften på Google</div>
+    <h3>Profilen finnes, men sier ikke hva dere gjør eller når</h3>
+    <div class="par">
+      <div class="side">
+        <div class="sidetopp"><span class="f">Før</span><span class="dikt">Oppdiktet bedrift</span></div>
+        <div class="ramme">
+          <dl class="prof">
+            <div class="ph">
+              <div class="ini">SE</div>
+              <div>
+                <div class="pn">Stenberg Elektro AS</div>
+                <div class="pk">Ingen kategori valgt</div>
+              </div>
+            </div>
+            <div class="rk"><dt>Åpningstider</dt><dd class="tom">Ikke oppgitt</dd></div>
+            <div class="rk"><dt>Telefon</dt><dd class="tom">Ikke oppgitt</dd></div>
+            <div class="rk"><dt>Nettside</dt><dd class="tom">Ikke oppgitt</dd></div>
+            <div class="rk"><dt>Område</dt><dd>Oslo</dd></div>
+          </dl>
+        </div>
+      </div>
+      <div class="side">
+        <div class="sidetopp"><span class="e">Etter</span><span class="dikt">Oppdiktet bedrift</span></div>
+        <div class="ramme">
+          <dl class="prof">
+            <div class="ph">
+              <div class="ini">SE</div>
+              <div>
+                <div class="pn">Stenberg Elektro AS</div>
+                <div class="pk">Elektriker</div>
+              </div>
+            </div>
+            <div class="rk"><dt>Åpningstider</dt><dd>Man–fre 07–16<br>Vakttelefon ellers</dd></div>
+            <div class="rk"><dt>Telefon</dt><dd>22 12 34 56</dd></div>
+            <div class="rk"><dt>Nettside</dt><dd>stenberg-elektro.no</dd></div>
+            <div class="rk"><dt>Område</dt><dd>Oslo øst og Lørenskog</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+    <p class="merknad">Jeg fylte ut kategori, åpningstider, telefon, nettside og område. Den som har
+    funnet profilen ser da med en gang om dere gjør den jobben, om dere kjører dit, og hvordan de får
+    tak i dere. Hvor høyt profilen havner i søket er det Google som bestemmer.</p>
+  </div>
+
+  <div class="eks">
+    <div class="hva">E-post på eget domene</div>
+    <h3>Tilbudet kommer fra en privat Gmail-adresse</h3>
+    <div class="par">
+      <div class="side">
+        <div class="sidetopp"><span class="f">Før</span><span class="dikt">Oppdiktet bedrift</span></div>
+        <div class="ramme">
+          <div class="innb">
+            <div class="it">Innboks</div>
+            <div class="mld">
+              <div class="avs">
+                <div class="av">K</div>
+                <div>
+                  <div class="avn">Klarvik Renhold</div>
+                  <div class="ava">klarvikrenhold88@gmail.com</div>
+                </div>
+              </div>
+              <div class="emne">Tilbud på fast renhold</div>
+              <div class="utdrag">Hei, takk for hyggelig samtale. Her er tilbudet vi snakket om …</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="side">
+        <div class="sidetopp"><span class="e">Etter</span><span class="dikt">Oppdiktet bedrift</span></div>
+        <div class="ramme">
+          <div class="innb">
+            <div class="it">Innboks</div>
+            <div class="mld">
+              <div class="avs">
+                <div class="av ekte">K</div>
+                <div>
+                  <div class="avn">Klarvik Renhold</div>
+                  <div class="ava">post@klarvikrenhold.no</div>
+                </div>
+              </div>
+              <div class="emne">Tilbud på fast renhold</div>
+              <div class="utdrag">Hei, takk for hyggelig samtale. Her er tilbudet vi snakket om …</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="merknad">Jeg satte opp post@klarvikrenhold.no på bedriftens eget domene. Mottakeren ser
+    at tilbudet kommer fra firmaet og ikke fra en privat konto, og adressen følger bedriften om noen
+    slutter.</p>
+  </div>
+</div></section>
+
+<section class="hvem"><div class="inn"><div class="rad">
+  <div>
+    <h2>Slik foregår det</h2>
+    <p><strong>1.</strong> Dere skriver hva som plager dere. Jeg svarer innen én virkedag.</p>
+    <p><strong>2.</strong> Dere får skriftlig hva jeg gjør og hva det koster, før jeg begynner.</p>
+    <p><strong>3.</strong> Dere inviterer meg som bruker. Jeg skal aldri ha passordet deres, og dere fjerner
+    tilgangen når jobben er ferdig.</p>
+  </div>
+  <div class="aapen">
+    <h3>Det jeg ikke lover</h3>
+    <p>Ingen kan love dere førsteplass på Google, heller ikke jeg. En ryddig profil gjør det lettere å finne
+    dere, men Google bestemmer rekkefølgen. Jeg skriver heller ikke omtaler for noen.</p>
+    <p>Jeg heter Hossam og studerer cybersikkerhet på Høyskolen Kristiania. Det er meg dere snakker med, og
+    jeg som gjør jobben.</p>
+  </div>
+</div></div></section>
+
+<section><div class="inn">
+  <h2>Hva passer for dere?</h2>
+  <p class="brod">Småjobbene over er for det som er nesten på plass. Er det mer enn det, hører det hjemme
+  i en av de andre tjenestene, og dere betaler aldri for begge deler for den samme tingen.</p>
+  <div class="passer">
+    <div class="p">
+      <div class="vil">Rette noe på siden dere har</div>
+      <div class="da">Småfiks på nettsiden, <b>1 490 kr</b></div>
+    </div>
+    <div class="p">
+      <div class="vil">Helt ny nettside</div>
+      <div class="da"><a href="nettsider.html">Nettsider</a>, <b>6 900 kr</b> for én side eller
+      <b>8 400 kr</b> for fire til seks</div>
+    </div>
+    <div class="p">
+      <div class="vil">Småendringer hver måned</div>
+      <div class="da"><a href="nettsider.html#pris">Vedlikehold</a>, <b>390 kr i måneden</b></div>
+    </div>
+    <div class="p">
+      <div class="vil">E-post på et nytt domene</div>
+      <div class="da">E-post på eget domene, <b>2 990 kr</b></div>
+    </div>
+    <div class="p">
+      <div class="vil">Sikre e-posten dere allerede bruker</div>
+      <div class="da"><a href="epostsikkerhet.html">E-postsikkerhet</a>, <b>6 900 kr</b>. Sjekken er
+      gratis — <a href="sjekk.html">se svaret for domenet deres</a></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="slutt"><div class="inn">
+  <h2>Hva er det dere har utsatt?</h2>
+  <p>Beskriv det med egne ord. Dere trenger ikke vite hva det heter.</p>
+  <div class="knapper">
+    <a class="knapp" href="mailto:hossam@ravnon.no?subject=Sm%C3%A5jobb">Skriv til meg</a>
+  </div>
+  <p class="kontakt"><a href="mailto:hossam@ravnon.no">hossam@ravnon.no</a> · <a href="tel:+4792502016">925 02 016</a> · Oslo</p>
+</div></section>
+
+<footer class="bunn"><div class="inn">
+  <div><a href="./" style="color:inherit;text-decoration:none">Ravnon</a> · Hossam Alzohbi · Oslo</div>
+  <div>Foretaket er ikke registrert ennå — det gjøres før første faktura</div>
+</div></footer>
+
+</body></html>
