@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Ravnon — sjekk om noen kan sende e-post i bedriftens navn</title>
+<meta name="description" content="Skriv inn domenet deres og se med en gang om det stopper forfalsket e-post. Gratis, uten registrering. Sjekker DMARC, SPF og DKIM og forklarer svaret på vanlig norsk.">
+<style>
+:root{
+  --blekk:#14110F; --dempet:#564E47; --svak:#8A7E73;
+  --kant:#E6DED2; --kant-s:#D6CBBA; --flate:#F6F1E8; --papir:#FDFBF7;
+  --kobber:#A24B12; --kobber-m:#FBF0E4; --kobber-d:#7E390B;
+  --roed:#9B2C17; --gronn:#3F6B33;
+  --bredde:1080px;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --serif:ui-serif,Georgia,"Iowan Old Style","Times New Roman",serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--papir);color:var(--blekk);
+  font:17.5px/1.66 var(--serif);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.inn{max-width:var(--bredde);margin:0 auto;padding:0 28px}
+h1,h2,h3{font-family:var(--serif);letter-spacing:-.014em;line-height:1.16;font-weight:700}
+a{color:var(--kobber)}
+section{padding:82px 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ---------- topp ---------- */
+.topp{padding:18px 0;border-bottom:1px solid var(--kant);background:var(--papir);
+  position:sticky;top:0;z-index:20}
+.topp .inn{display:flex;justify-content:space-between;align-items:center;gap:18px}
+.logo{font-family:var(--sans);font-weight:680;font-size:19.5px;letter-spacing:-.015em;
+  text-decoration:none;color:var(--blekk)}
+.logo span{color:var(--kobber)}
+.topp nav{font-family:var(--sans);font-size:14.5px}
+.topp nav a{color:var(--dempet);text-decoration:none;margin-left:24px}
+.topp nav a:hover{color:var(--blekk)}
+.topp .nav-knapp{background:var(--blekk);color:var(--papir);padding:9px 16px;border-radius:3px;font-weight:560}
+.topp .nav-knapp:hover{background:var(--kobber);color:#fff}
+@media(max-width:760px){.topp nav a:not(.nav-knapp){display:none}.topp nav a{margin-left:0}}
+
+/* ---------- felles ---------- */
+.merk{font-family:var(--sans);font-size:11.5px;font-weight:680;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--kobber);margin-bottom:15px}
+.knapp{display:inline-block;background:var(--kobber);color:#fff;text-decoration:none;
+  font-family:var(--sans);padding:14px 26px;border-radius:3px;font-weight:580;font-size:15.5px}
+.knapp:hover{background:var(--kobber-d)}
+.knapp.sek{background:transparent;color:var(--blekk);border:1px solid var(--kant-s)}
+.knapp.sek:hover{background:var(--flate);border-color:var(--blekk)}
+.knapper{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+
+/* ---------- helt ---------- */
+.helt{padding:84px 0 76px}
+.helt .rad{display:grid;gap:52px;align-items:center}
+@media(min-width:900px){.helt .rad{grid-template-columns:1.08fr .92fr;gap:64px}}
+.helt h1{font-size:clamp(35px,4.9vw,53px);max-width:16ch}
+.helt .ingress{font-size:19.5px;color:var(--dempet);max-width:50ch;margin-top:24px}
+.helt .under{font-family:var(--sans);font-size:13.5px;color:var(--svak);margin-top:20px}
+
+/* eksempelkort */
+.prove{background:#fff;border:1px solid var(--kant);border-radius:6px;overflow:hidden;
+  box-shadow:0 1px 2px rgba(20,17,15,.04),0 12px 28px -14px rgba(20,17,15,.16)}
+.prove .pt{display:flex;justify-content:space-between;align-items:center;gap:14px;
+  padding:15px 20px;border-bottom:1px solid var(--kant);background:var(--flate)}
+.prove .pt .nav{font-family:var(--sans);font-size:14.5px;font-weight:620}
+.prove .pt .ex{font-family:var(--sans);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--svak)}
+.kar{display:flex;align-items:center;gap:16px;padding:22px 20px;border-bottom:1px solid var(--kant)}
+.kar .bok{width:54px;height:54px;flex:none;border-radius:5px;background:var(--roed);color:#fff;
+  font-family:var(--sans);font-weight:720;font-size:28px;display:flex;align-items:center;justify-content:center}
+.kar .tx{font-family:var(--sans);font-size:14px;color:var(--dempet);line-height:1.5}
+.kar .tx b{display:block;color:var(--blekk);font-size:15.5px;margin-bottom:3px}
+.funn{list-style:none;font-family:var(--sans);font-size:14px}
+.funn li{display:flex;gap:11px;padding:12px 20px;border-bottom:1px solid var(--kant);align-items:flex-start}
+.funn li:last-child{border-bottom:0}
+.pil{width:16px;height:16px;flex:none;margin-top:3px}
+.funn .t{color:var(--blekk)}
+.funn .d{color:var(--svak);font-size:13px;display:block;margin-top:2px}
+
+/* ---------- tall ---------- */
+.tall{background:var(--flate);border-top:1px solid var(--kant);border-bottom:1px solid var(--kant)}
+.tall .rutenett{display:grid;gap:34px;margin-top:34px}
+@media(min-width:720px){.tall .rutenett{grid-template-columns:repeat(3,1fr);gap:44px}}
+.tall .n{font-size:clamp(42px,6vw,58px);font-weight:700;line-height:1;color:var(--kobber);
+  letter-spacing:-.03em}
+.tall .e{font-family:var(--sans);font-size:14.5px;color:var(--dempet);margin-top:12px;max-width:30ch}
+.tall .kilde{font-family:var(--sans);font-size:13px;color:var(--svak);margin-top:34px;
+  padding-top:22px;border-top:1px solid var(--kant-s)}
+
+/* ---------- tjenester ---------- */
+.tjenester .rutenett{display:grid;gap:20px;margin-top:34px}
+@media(min-width:820px){.tjenester .rutenett{grid-template-columns:1.25fr .75fr}}
+.kort{display:block;text-decoration:none;color:inherit;background:#fff;
+  border:1px solid var(--kant);border-radius:6px;padding:32px}
+a.kort:hover{border-color:var(--kobber);box-shadow:0 10px 26px -16px rgba(20,17,15,.26)}
+.kort .status{font-family:var(--sans);font-size:11.5px;font-weight:680;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--gronn);display:flex;align-items:center;gap:7px;margin-bottom:16px}
+.kort .prikk{width:7px;height:7px;border-radius:50%;background:var(--gronn)}
+.kort h3{font-size:24px;max-width:22ch}
+.kort p{color:var(--dempet);margin-top:13px;font-size:16.5px}
+.kort .liste{list-style:none;font-family:var(--sans);font-size:14.5px;color:var(--dempet);margin-top:20px}
+.kort .liste li{padding:7px 0 7px 22px;position:relative}
+.kort .liste li::before{content:"";position:absolute;left:0;top:14px;width:11px;height:1.5px;
+  background:var(--kobber)}
+.kort .gaa{font-family:var(--sans);color:var(--kobber);font-weight:580;margin-top:24px;
+  display:inline-block;font-size:15px}
+.kort.kommer{background:transparent;border-style:dashed;border-color:var(--kant-s)}
+.kort.kommer .status{color:var(--svak)}
+.kort.kommer .prikk{background:var(--svak)}
+.kort.kommer h3{color:var(--dempet);font-size:21px}
+
+/* ---------- metode ---------- */
+.metode{background:var(--blekk);color:var(--papir);padding:92px 0}
+.metode .merk{color:#C98A52}
+.metode h2{color:#fff;max-width:18ch}
+.metode .punkter{display:grid;gap:2px;margin-top:40px;background:#2A2522;border:1px solid #2A2522}
+@media(min-width:760px){.metode .punkter{grid-template-columns:1fr 1fr}}
+.metode .p{background:var(--blekk);padding:30px}
+.metode .num{font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.1em;
+  color:#C98A52;margin-bottom:12px}
+.metode h3{font-size:19px;color:#fff}
+.metode p{color:#B8ADA3;margin-top:10px;font-size:16px}
+
+/* ---------- hvem ---------- */
+.hvem .rad{display:grid;gap:44px}
+@media(min-width:860px){.hvem .rad{grid-template-columns:.9fr 1.1fr;gap:60px}}
+.hvem p{color:var(--dempet);margin-top:16px;max-width:56ch}
+.hvem p strong{color:var(--blekk);font-weight:700}
+.aapen{background:var(--kobber-m);border-left:3px solid var(--kobber);padding:26px 28px;border-radius:0 5px 5px 0}
+.aapen h3{font-size:18px}
+.aapen p{margin-top:11px;font-size:16px}
+
+/* ---------- slutt ---------- */
+.slutt{background:var(--flate);border-top:1px solid var(--kant);text-align:center}
+.slutt h2{font-size:clamp(28px,3.6vw,38px);max-width:20ch;margin:0 auto}
+.slutt p{margin:18px auto 0;color:var(--dempet);max-width:50ch}
+.slutt .knapper{justify-content:center}
+.slutt .kontakt{font-family:var(--sans);margin-top:26px;font-size:14.5px;color:var(--svak)}
+.kontakt a,.under a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.bunn{padding:30px 0;font-family:var(--sans);font-size:13.5px;color:var(--svak);
+  border-top:1px solid var(--kant)}
+.bunn .inn{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+/* ---------- delte komponenter ---------- */
+.undermerke{font-family:var(--sans);font-size:13.5px;color:var(--svak);white-space:nowrap}
+.merkeblokk{display:flex;align-items:baseline;gap:13px;min-width:0}
+@media(max-width:860px){.undermerke{display:none}}
+.helt.smal .rad{display:block}
+.helt.smal h1{max-width:21ch}
+.helt.smal .ingress{max-width:62ch;font-size:20px}
+.brod{max-width:62ch;margin-top:20px;color:var(--dempet)}
+.brod p+p{margin-top:16px}
+.boks{margin-top:34px;background:var(--kobber-m);border-left:3px solid var(--kobber);
+  padding:26px 28px;border-radius:0 5px 5px 0;max-width:62ch}
+.boks .etikett{font-family:var(--sans);font-size:11.5px;font-weight:680;letter-spacing:.11em;
+  text-transform:uppercase;color:var(--kobber)}
+.boks p{margin-top:11px;font-size:16.5px}
+.maal .rute{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-top:36px}
+.maal .boksrute{background:#fff;border:1px solid var(--kant);border-radius:6px;padding:24px}
+.maal .stor{font-size:40px;font-weight:700;letter-spacing:-.03em;line-height:1;color:var(--kobber);
+  font-family:var(--serif)}
+.maal .tekst{font-family:var(--sans);margin-top:10px;font-size:14.5px;color:var(--dempet)}
+.feiltabell{width:100%;border-collapse:collapse;margin-top:36px;font-family:var(--sans);font-size:15px}
+.feiltabell th{text-align:left;font-weight:680;font-size:12px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--svak);padding:0 0 11px;border-bottom:1px solid var(--kant-s)}
+.feiltabell td{padding:13px 0;border-bottom:1px solid var(--kant);color:var(--dempet)}
+.feiltabell td:first-child{color:var(--blekk)}
+.feiltabell td:last-child,.feiltabell th:last-child{text-align:right;white-space:nowrap}
+.forbehold{font-family:var(--sans);font-size:13.5px;color:var(--svak);margin-top:30px;
+  padding-top:22px;border-top:1px solid var(--kant-s);max-width:70ch}
+.pakker{display:grid;grid-template-columns:repeat(auto-fit,minmax(272px,1fr));gap:20px;margin-top:36px}
+.pakke{background:#fff;border:1px solid var(--kant);border-radius:6px;padding:30px 28px;
+  display:flex;flex-direction:column}
+.pakke.frem{border-color:var(--kobber);background:var(--kobber-m)}
+.pakke h3{font-size:20px}
+.pakke .belop{font-family:var(--serif);font-size:29px;font-weight:700;letter-spacing:-.025em;margin-top:13px}
+.pakke .belop small{font-family:var(--sans);font-size:14px;font-weight:400;color:var(--dempet);letter-spacing:0}
+.pakke .belop2{font-family:var(--serif);font-size:23px;font-weight:700;letter-spacing:-.02em;margin-top:7px}
+.pakke .belop2 small{font-family:var(--sans);font-size:13.5px;font-weight:400;color:var(--dempet);letter-spacing:0}
+.pakke .skille{margin-top:16px;padding-top:15px;border-top:1px solid var(--kant-s);font-family:var(--sans);font-size:13.5px;color:var(--svak)}
+.pakke ul{list-style:none;margin-top:19px;font-family:var(--sans);font-size:14.5px;
+  color:var(--dempet);flex:1}
+.pakke li{padding:7px 0 7px 22px;position:relative}
+.pakke li::before{content:"";position:absolute;left:0;top:14px;width:11px;height:1.5px;background:var(--kobber)}
+.eier{margin-top:34px;max-width:62ch}
+.eier h3{font-size:19px}
+.eier p{color:var(--dempet);margin-top:12px;font-size:16.5px}
+/* ---------- bransjetabell ---------- */
+.stolpe{display:block;height:6px;border-radius:3px;background:var(--kobber);opacity:.8;margin-top:7px}
+.feiltabell td:last-child{font-variant-numeric:tabular-nums}
+/* ---------- domenesjekk ---------- */
+.skjema{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px;max-width:620px}
+.skjema label{flex-basis:100%;font-family:var(--sans);font-size:14.5px;font-weight:600}
+.skjema input{flex:1 1 260px;min-width:0;font:17px var(--sans);padding:13px 16px;border:1px solid #9A8E80;border-radius:3px;background:#fff;color:var(--blekk)}
+.skjema input:focus-visible,.skjema button:focus-visible{outline:3px solid var(--kobber);outline-offset:2px}
+.skjema button{border:0;cursor:pointer;font-size:16px}
+.skjema button[disabled]{opacity:.6;cursor:default}
+.melding{font-family:var(--sans);font-size:15px;color:var(--dempet);margin-top:16px;min-height:1.6em}
+.helt.smal{padding-bottom:26px}
+.svar{padding:14px 0 10px;scroll-margin-top:72px}.svar[hidden]{display:none}
+.svar .prove{max-width:760px}
+.svar .kar .bok{font-size:15px;width:auto;min-width:54px;height:auto;padding:9px 13px;line-height:1.3;text-align:center}
+.svar .kar .tx{font-size:15.5px}.svar .kar .tx b{font-size:19px;font-family:var(--serif);line-height:1.3}
+.niva-aapen .bok{background:var(--roed)}.niva-delvis .bok{background:#8A5A00}.niva-god .bok{background:var(--gronn)}
+.svar .rad{padding:18px 20px;border-bottom:1px solid var(--kant);font-family:var(--sans);font-size:15px;color:var(--dempet)}
+.svar .rad:last-child{border-bottom:0}
+.svar .rad b{color:var(--blekk)}.svar .rad .st{float:right;font-size:13px;font-weight:680;margin-left:14px}
+.st.ok{color:var(--gronn)}.st.obs{color:#8A5A00}.st.nei{color:var(--roed)}
+.svar code{display:block;font:13px/1.5 ui-monospace,Consolas,monospace;background:var(--flate);padding:9px 12px;margin-top:9px;border-radius:3px;overflow-wrap:anywhere;color:var(--blekk)}
+.gjor{max-width:760px;margin-top:40px}.gjor h2{font-size:26px}.gjor ol{margin:18px 0 0 22px;color:var(--dempet)}.gjor li{margin-top:13px;padding-left:4px}
+.svar .gjor code{display:inline;margin:0;font:14px/1.7 ui-monospace,Consolas,monospace;background:var(--flate);padding:3px 7px;border-radius:3px;overflow-wrap:anywhere;color:var(--blekk)}
+.gjor .en{list-style:none;margin-left:0}
+.gjor p{color:var(--dempet);margin-top:16px}
+</style>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body>
+
+<header class="topp"><div class="inn">
+  <div class="merkeblokk">
+    <a class="logo" href="./">Ravn<span>on</span></a>
+    <span class="undermerke">Gratis domenesjekk</span>
+  </div>
+  <nav>
+    <a href="epostsikkerhet.html">E-postsikkerhet</a>
+    <a href="nettsider.html">Nettsider</a>
+    <a class="nav-knapp" href="mailto:hossam@ravnon.no?subject=Gratis%20sjekk%20av%20domenet%20v%C3%A5rt">Skriv til meg</a>
+  </nav>
+</div></header>
+
+<main>
+<section class="helt smal"><div class="inn">
+  <h1>Stopper domenet deres forfalsket e-post?</h1>
+  <p class="ingress">Skriv inn domenet eller e-postadressen til bedriften. Dere får svaret med en gang, uten å registrere dere.</p>
+  <form class="skjema" id="skjema" novalidate>
+    <label for="domene">Domene eller e-postadresse</label>
+    <input id="domene" name="domene" type="text" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="bedriften.no" aria-describedby="melding">
+    <button class="knapp" id="knapp" type="submit">Sjekk domenet</button>
+  </form>
+  <p class="melding" id="melding" role="status"></p>
+  <noscript><p class="melding">Sjekken trenger JavaScript. Skriv heller til <a href="mailto:hossam@ravnon.no">hossam@ravnon.no</a>, så gjør jeg den for dere.</p></noscript>
+</div></section>
+
+<section class="svar" id="svar" hidden><div class="inn">
+  <div class="prove" id="kort" tabindex="-1" aria-label="Resultat"></div>
+  <div class="gjor">
+    <h2 id="gjortittel">Dette kan dere gjøre selv</h2>
+    <ol id="steg"></ol>
+    <div id="hjelp">
+      <p>Vil dere heller at jeg gjør det? Oppryddingen koster 6 900 kr fastpris og tar fire uker, så ingenting av deres egen e-post stopper underveis.</p>
+      <div class="knapper"><a class="knapp" id="mail" href="mailto:hossam@ravnon.no?subject=Gratis%20sjekk%20av%20domenet%20v%C3%A5rt">Be om gratis rapport</a><a class="knapp sek" href="epostsikkerhet.html#pris">Se hva som er med</a></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="hvem"><div class="inn"><div class="rad">
+  <div>
+    <h2>Hva sjekken ser på</h2>
+    <p><strong>DMARC</strong> er regelen som sier hva mottakeren skal gjøre med e-post som utgir seg for å være fra dere. Den avgjør svaret.</p>
+    <p><strong>SPF</strong> er listen over hvem som får sende for dere. <strong>DKIM</strong> er en signatur som viser at e-posten er ekte.</p>
+    <p>Sjekken gjelder bare om noen kan bruke deres eget domene som avsender. Den sier ikke noe om phishing fra lignende domener, passord på avveie eller virus.</p>
+  </div>
+  <div class="aapen">
+    <h3>Hva som skjer med det dere skriver</h3>
+    <p>Sjekken kjører i nettleseren deres. Den spør Googles åpne DNS-tjeneste, eller Cloudflares hvis Google ikke svarer, om oppsettet til domenet. Det er de samme opplysningene alle på internett kan lese.</p>
+    <p>Jeg får ikke vite hva dere sjekker, og ingenting lagres hos meg.</p>
+  </div>
+</div></div></section>
+</main>
+
+<section class="slutt"><div class="inn">
+  <h2>Usikker på svaret?</h2>
+  <p>Send meg domenet, så ser jeg på det og forklarer hva det betyr for dere.</p>
+  <p class="kontakt"><a href="mailto:hossam@ravnon.no">hossam@ravnon.no</a> · <a href="tel:+4792502016">925 02 016</a> · Oslo</p>
+</div></section>
+
+<footer class="bunn"><div class="inn">
+  <div><a href="./" style="color:inherit;text-decoration:none">Ravnon</a> · Hossam Alzohbi · Oslo</div>
+  <div>Foretaket er ikke registrert ennå — det gjøres før første faktura</div>
+</div></footer>
+
+<script>
+/* Ravnon domenesjekk. Kjører i nettleseren til den som besøker siden. Ingen server, ingenting lagres. */
+var FRI=("gmail.com hotmail.com hotmail.no outlook.com outlook.no live.no live.com online.no yahoo.no yahoo.com icloud.com me.com msn.com getmail.no start.no broadpark.no mac.com").split(" ");
+var SELEKTORER="selector1 selector2 google default dkim mail k1 k2 k3 s1 s2 zmail zoho mandrill smtp domeneshop one uniweb key1 key2 fm1 mxvault pm resend everlytickey1 sig1".split(" ");
+function rensDomene(v){
+  v=(v||"").trim().toLowerCase(); if(!v) return "";
+  if(v.indexOf("@")>-1) v=v.split("@").pop();
+  try{ v=new URL(/^[a-z]+:\/\//.test(v)?v:"https://"+v).hostname; }catch(e){ return ""; }
+  v=v.replace(/^www\./,"").replace(/\.$/,"");
+  return /^([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z][a-z0-9-]*[a-z0-9]$/.test(v)?v:"";
+}
+function lesDmarc(txt){
+  var r=txt.filter(function(t){return /^v\s*=\s*dmarc1/i.test(t.trim());});
+  if(!r.length) return {status:"mangler",rad:""};
+  if(r.length>1) return {status:"ugyldig",rad:r.join("  |  ")};
+  var tag={}; r[0].split(";").forEach(function(p){var i=p.indexOf("="); if(i>0) tag[p.slice(0,i).trim().toLowerCase()]=p.slice(i+1).trim();});
+  var p=(tag.p||"").toLowerCase(), pct=tag.pct===undefined?100:parseInt(tag.pct,10); if(isNaN(pct)) pct=100;
+  if(["none","quarantine","reject"].indexOf(p)<0) return {status:"ugyldig",rad:r[0]};
+  return {status:p,rad:r[0],sp:(tag.sp||"").toLowerCase(),pct:pct,rapport:/@/.test(tag.rua||"")};
+}
+function lesSpf(txt){
+  var r=txt.filter(function(t){return /^v=spf1(\s|$)/i.test(t.trim());});
+  if(!r.length) return {status:"mangler",rad:""};
+  if(r.length>1) return {status:"ugyldig",rad:r.join("  |  ")};
+  var m=r[0].toLowerCase().match(/(?:^|\s)([-~?+]?)all(?:\s|$)/);
+  if(!m) return {status:/redirect=/i.test(r[0])?"videresendt":"uten all",rad:r[0]};
+  return {status:{"-":"streng","~":"myk","?":"nøytral","+":"åpen","":"åpen"}[m[1]],rad:r[0]};
+}
+/* Dommen følger DMARC, for det er den mottakeren handler etter. */
+function dom(d){
+  if(d.status==="reject"&&d.pct>=100&&d.sp!=="none") return "god";
+  if(d.status==="reject"||d.status==="quarantine") return "delvis";
+  return "aapen";
+}
+
+var $=function(id){return document.getElementById(id);}, runde=0;
+function el(t,k,x){var n=document.createElement(t); if(k)n.className=k; if(x!==undefined)n.textContent=x; return n;}
+function hent(url){var c=new AbortController(),t=setTimeout(function(){c.abort();},8000);
+  return fetch(url,{headers:{accept:"application/dns-json"},signal:c.signal}).then(function(r){clearTimeout(t); if(!r.ok) throw 0; return r.json();}).then(function(j){if(j.Status!==0&&j.Status!==3) throw 0; return j;});}
+function oppslag(navn,type){var q="?name="+encodeURIComponent(navn)+"&type="+type, nr={MX:15,TXT:16,A:1,NS:2}[type];
+  return hent("https://dns.google/resolve"+q).catch(function(){return hent("https://cloudflare-dns.com/dns-query"+q);}).then(function(j){
+    var s=(j.Answer||[]).filter(function(a){return a.type===nr;}).map(function(a){var d=a.data; if(type==="TXT"&&d.indexOf('"')>-1){d=(d.match(/"((?:[^"\\]|\\.)*)"/g)||[]).map(function(x){return x.slice(1,-1);}).join("");} return d;});
+    s.finnes=j.Status===0; return s;});}
+function finnDkim(d){return Promise.all(SELEKTORER.map(function(s){return oppslag(s+"._domainkey."+d,"TXT").then(function(r){return r.some(function(t){return /p=[A-Za-z0-9+\/]{20,}/.test(t.replace(/\s/g,""));})?s:null;}).catch(function(){return null;});})).then(function(l){return l.filter(Boolean);});}
+function rad(navn,merke,klasse,tekst,kode){var r=el("div","rad"); r.appendChild(el("span","st "+klasse,merke)); r.appendChild(el("b","",navn)); r.appendChild(el("div","",tekst)); if(kode) r.appendChild(el("code","",kode)); return r;}
+function steg(liste,deler){var li=el("li"); deler.forEach(function(x,i){li.appendChild(i%2?el("code","",x):document.createTextNode(x));}); liste.appendChild(li);}
+var SPF={streng:["På plass","ok","Dere har en liste over hvem som får sende e-post for dere, og den ber mottakeren avvise andre."],
+ myk:["På plass","ok","Dere har en liste over hvem som får sende. Den slutter på ~all, altså «mistenkelig, men ikke avvis». Det er vanlig, og holder fint når DMARC er strammet inn."],
+ "nøytral":["For svak","obs","Listen slutter på ?all og sier ingenting om andre avsendere."],"åpen":["Åpen","nei","Listen godkjenner alle avsendere. Da gjør den ingen nytte."],
+ "uten all":["Ufullstendig","obs","Listen mangler avslutning, så den sier ikke hva som skal skje med andre avsendere."],videresendt:["På plass","ok","Listen hentes fra et annet domene. Jeg har ikke fulgt den videre her."],
+ ugyldig:["Feil","nei","Det ligger flere SPF-oppføringer. Det skal bare være én, ellers regnes ingen av dem."],mangler:["Mangler","nei","Dere har ingen liste over hvem som får sende e-post for dere."]};
+function vis(d,mx,spf,dm,dkim,arvet){
+  var niva=dom(dm), b=$("kort"), harMx=mx.some(function(m){return m.split(" ").pop()!==".";}); b.textContent=""; b.className="prove niva-"+niva;
+  var t=el("div","pt"); t.appendChild(el("span","nav",d)); t.appendChild(el("span","ex","Sjekket nå")); b.appendChild(t);
+  var T={aapen:["Åpent","Domenet stopper ikke forfalsket e-post","Noen kan bruke adressen deres som avsender, og domenet ber ikke mottakeren stoppe det. Da er det opp til søppelfilteret."],
+   delvis:["Delvis","Godt på vei, men ikke helt lukket","Dere ber mottakeren gjøre noe med forfalsket e-post, men det finnes fortsatt en åpning."],
+   god:["Beskyttet","Domenet ber mottakeren avvise forfalskninger","Dette er slik det skal være. Dere trenger ikke gjøre noe med dette nå."]}[niva];
+  var k=el("div","kar"); k.appendChild(el("div","bok",T[0])); var tx=el("div","tx"); tx.appendChild(el("b","",T[1])); tx.appendChild(document.createTextNode(T[2])); k.appendChild(tx); b.appendChild(k);
+  var D=dm.status==="mangler"?["Mangler","nei","Det finnes ingen regel for hva mottakeren skal gjøre med e-post som utgir seg for å være fra dere."]:
+    dm.status==="ugyldig"?["Feil","nei","Det finnes en regel, men den er feil satt opp og blir ikke fulgt."]:
+    dm.status==="none"?["Stopper ingenting","nei",dm.rapport?"Regelen står på p=none. Den samler rapporter, men ber ikke mottakeren stoppe noe.":"Regelen står på p=none og mangler adresse for rapporter. Den stopper ingenting, og ingen får vite om forsøk."]:
+    dm.status==="quarantine"?["Til søppelpost","obs","Forfalsket e-post skal til søppelpost. Siste steg er å be mottakeren avvise den helt."]:
+    niva==="god"?["På plass","ok","Forfalsket e-post skal avvises."]:["Nesten","obs",dm.sp==="none"?"Hoveddomenet er beskyttet, men underdomener er unntatt (sp=none).":"Regelen gjelder bare "+dm.pct+" % av e-posten."];
+  b.appendChild(rad("DMARC: regelen mottakeren følger",D[0],D[1],D[2]+(arvet?" Regelen er arvet fra "+arvet+".":""),dm.rad));
+  var S=SPF[spf.status]; b.appendChild(rad("SPF: listen over godkjente avsendere",S[0],S[1],S[2],spf.rad));
+  var bare=dkim.length&&dkim.every(function(x){return /^(k[123]|mandrill|pm|resend|everlytickey1)$/.test(x);});
+  b.appendChild(bare?rad("DKIM: signatur på e-posten","Delvis funnet","obs","Jeg fant signatur for en tjeneste som sender på vegne av dere, trolig nyhetsbrev, men ikke for den vanlige e-posten. Den kan ligge under et annet navn."):dkim.length?rad("DKIM: signatur på e-posten","Funnet","ok","E-posten kan signeres, så mottakeren ser at den er ekte. Funnet under navnet "+dkim.join(", ")+"."):
+    rad("DKIM: signatur på e-posten","Ikke funnet","obs","Jeg fant ingen signatur under de "+SELEKTORER.length+" vanligste navnene. Dere kan likevel ha en under et annet navn, så dette må sjekkes nærmere."));
+  if(!harMx) b.appendChild(rad("E-post på domenet","Ikke i bruk","obs","Domenet er ikke satt opp til å ta imot e-post. Det kan likevel misbrukes som avsender."));
+  var o=$("steg"); o.textContent=""; $("gjortittel").textContent=niva==="god"?"Hold det slik":"Dette kan dere gjøre selv"; var rap="rua=mailto:dmarc@"+d;
+  o.className=niva==="god"?"en":""; if(niva==="god") steg(o,["Gå gjennom oppsettet når dere tar i bruk noe nytt som sender e-post for dere, som et faktura- eller nyhetsbrevsystem."]);
+  else{
+    if(spf.status==="mangler"||spf.status==="ugyldig"||spf.status==="åpen") steg(o,["Rett SPF først. Listen må ha med e-postleverandøren og alle systemer som sender for dere."]);
+    if(dm.status==="mangler"||dm.status==="ugyldig") steg(o,["Lag en TXT-oppføring med navnet ","_dmarc."+d," og verdien ","v=DMARC1; p=none; "+rap,". Adressen må finnes. Dette stopper ingenting, det begynner bare å måle."]);
+    if(dm.status==="none"&&!dm.rapport) steg(o,["Legg til ","; "+rap," på slutten av regelen dere har, så rapportene kommer fram til noen. Adressen må finnes."]);
+    if(dm.status==="reject"&&dm.sp==="none") steg(o,["Finn ut om noen underdomener sender e-post. Rett dem, og endre så ","sp=none"," til ","sp=reject","."]);
+    else if(dm.status==="reject") steg(o,["Når rapportene ser riktige ut, kan dere fjerne ","pct="+dm.pct," så regelen gjelder all e-post."]);
+    else if(dm.status==="quarantine") steg(o,["Se i rapportene at all egen e-post er godkjent. Endre så ","p=quarantine"," til ","p=reject",". Gjør dere det før alt er godkjent, kan egne fakturaer og nyhetsbrev stoppe."]);
+    else{ steg(o,["Les rapportene i omtrent fire uker. De viser hvem som sender e-post for dere, også systemer dere har glemt."]);
+      steg(o,["Stram inn ett steg om gangen: ","p=quarantine"," først, så ","p=reject",". Går dere rett på det siste, kan egne fakturaer og nyhetsbrev stoppe."]); }
+  }
+  $("hjelp").hidden=niva==="god";
+  $("mail").href="mailto:hossam@ravnon.no?subject="+encodeURIComponent("Sjekk av "+d)+"&body="+encodeURIComponent("Hei Hossam,\n\nJeg sjekket "+d+" på ravnon.no og vil gjerne ha rapporten.\n\n");
+  $("svar").hidden=false;
+}
+function kjor(raa,flytt){
+  var d=rensDomene(raa), m=$("melding"), min=++runde; $("svar").hidden=true; $("knapp").disabled=false;
+  if(!d){m.textContent="Skriv et domene, for eksempel bedriften.no"; return;}
+  if(FRI.indexOf(d)>-1){m.textContent=d+" er en felles e-posttjeneste, og den styrer ikke dere. Har bedriften et eget domene, skriv det i stedet."; return;}
+  $("domene").value=d; $("knapp").disabled=true; m.textContent="Sjekker "+d+" …";
+  var over=d.split(".").slice(-2).join(".");
+  Promise.all([oppslag(d,"MX"),oppslag(d,"TXT"),oppslag("_dmarc."+d,"TXT"),finnDkim(d)]).then(function(r){
+    var dm=lesDmarc(r[2]);
+    if(dm.status==="mangler"&&over!==d) return oppslag("_dmarc."+over,"TXT").then(function(x){var o=lesDmarc(x); if(o.status!=="mangler"&&o.sp&&["none","quarantine","reject"].indexOf(o.sp)>-1){o.status=o.sp;o.sp="";} return [r,o,o.status==="mangler"?"":over];});
+    return [r,dm,""];
+  }).then(function(x){ if(min!==runde) return; var r=x[0]; $("knapp").disabled=false;
+    if(!r[0].finnes&&!r[1].finnes){m.textContent="Jeg finner ikke "+d+". Er det skrevet riktig?"; return;}
+    m.textContent=""; vis(d,r[0],lesSpf(r[1]),x[1],r[3],x[2]); if(flytt) $("svar").scrollIntoView({block:"start"}); $("kort").focus({preventScroll:true});
+  }).catch(function(){ if(min!==runde) return; $("knapp").disabled=false; m.textContent="Oppslaget gikk ikke gjennom, så jeg sier ingenting om domenet. Prøv igjen om litt."; });
+}
+$("skjema").addEventListener("submit",function(e){e.preventDefault(); kjor($("domene").value,true);});
+function fraLenke(){var h=""; try{h=decodeURIComponent(location.hash.slice(1));}catch(e){} if(h&&rensDomene(h)){ $("domene").value=rensDomene(h); kjor(h,false);} }
+window.addEventListener("hashchange",fraLenke); fraLenke();
+</script>
+</body></html>

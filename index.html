@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ravnon — sikkerhet og nettsider for små norske bedrifter</title>
 <meta name="description" content="Ravnon måler hvordan bedriften din faktisk står, forklarer funnene på norsk og retter dem til fast pris. To tjenester: e-postsikkerhet og nettsider for lokale bedrifter. Sjekken er alltid gratis.">
-<meta name="claude:search" content="Norsk nettsted for Ravnon, et enmannsforetak i Oslo som leverer sikkerhetsarbeid og nettsider for små bedrifter. To tjenester: e-postsikkerhet — gratis sjekk av om domenet kan misbrukes til forfalsket e-post, og opprydding i SPF, DKIM og DMARC til fast pris — og nettsider for lokale bedrifter, der kunden selv eier domene og hosting. Begge begynner med en gratis måling. Varmt papirhvitt design med serif-overskrifter og kobberaksent, redaksjonell stil.">
+<meta name="claude:search" content="Norsk nettsted for Ravnon, et enmannsprosjekt i Oslo som leverer sikkerhetsarbeid og nettsider for små bedrifter. To tjenester: e-postsikkerhet — gratis sjekk av om domenet kan misbrukes til forfalsket e-post, og opprydding i SPF, DKIM og DMARC til fast pris — og nettsider for lokale bedrifter, der kunden selv eier domene og hosting. Begge begynner med en gratis måling. Varmt papirhvitt design med serif-overskrifter og kobberaksent, redaksjonell stil.">
 <style>
 :root{
   --blekk:#14110F; --dempet:#564E47; --svak:#8A7E73;
@@ -138,6 +138,7 @@ a.kort:hover{border-color:var(--kobber);box-shadow:0 10px 26px -16px rgba(20,17,
 .slutt p{margin:18px auto 0;color:var(--dempet);max-width:50ch}
 .slutt .knapper{justify-content:center}
 .slutt .kontakt{font-family:var(--sans);margin-top:26px;font-size:14.5px;color:var(--svak)}
+.kontakt a,.under a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .bunn{padding:30px 0;font-family:var(--sans);font-size:13.5px;color:var(--svak);
   border-top:1px solid var(--kant)}
 .bunn .inn{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
@@ -166,7 +167,7 @@ a.kort:hover{border-color:var(--kobber);box-shadow:0 10px 26px -16px rgba(20,17,
     før du har sett hva jeg fant.</p>
     <div class="knapper">
       <a class="knapp" href="mailto:hossam@ravnon.no?subject=Gratis%20sjekk%20av%20domenet%20v%C3%A5rt">Be om gratis sjekk</a>
-      <a class="knapp sek" href="epostsikkerhet.html">Se hva jeg sjekker</a>
+      <a class="knapp sek" href="sjekk.html">Sjekk domenet selv</a>
     </div>
     <p class="under">Svar innen én virkedag · Ingen binding · Jeg ringer ikke for å selge</p>
   </div>
@@ -274,7 +275,7 @@ a.kort:hover{border-color:var(--kobber);box-shadow:0 10px 26px -16px rgba(20,17,
       <p>Alt leses fra offentlig DNS og fra forsiden av nettstedet, slik hvem som helst på
       internett kan gjøre. Jeg logger meg ikke inn noe sted, sender ingen e-post til eller
       fra domenet, og tester ikke for sårbarheter. Ingen av systemene deres berøres.</p>
-      <p>Skanneren er åpen kildekode, så du kan lese nøyaktig hva den gjør.</p>
+      <p>En enklere utgave av e-postsjekken ligger åpent på <a href="https://github.com/HossamAlzohbi/Mailcheck">GitHub</a>, så du kan lese hva den gjør.</p>
     </div>
   </div>
 </div></section>
@@ -286,12 +287,12 @@ a.kort:hover{border-color:var(--kobber);box-shadow:0 10px 26px -16px rgba(20,17,
   <div class="knapper">
     <a class="knapp" href="mailto:hossam@ravnon.no?subject=Gratis%20sjekk%20av%20domenet%20v%C3%A5rt">Be om gratis sjekk</a>
   </div>
-  <p class="kontakt">hossam@ravnon.no · 925 02 016 · Oslo</p>
+  <p class="kontakt"><a href="mailto:hossam@ravnon.no">hossam@ravnon.no</a> · <a href="tel:+4792502016">925 02 016</a> · Oslo</p>
 </div></section>
 
 <footer class="bunn"><div class="inn">
   <div>Ravnon · Hossam Alzohbi · Oslo</div>
-  <div>Ikke et registrert foretak — oppdrag faktureres som privatperson</div>
+  <div>Foretaket er ikke registrert ennå — det gjøres før første faktura</div>
 </div></footer>
 
 </body></html>
